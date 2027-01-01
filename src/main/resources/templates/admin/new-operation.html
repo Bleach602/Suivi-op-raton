@@ -29,6 +29,12 @@
     </header>
 
     <main class="admin-main workspace-main">
+        <div class="flash-message flash-success" role="status" aria-live="polite"
+             th:if="${flashSuccess != null}" th:text="${flashSuccess}"></div>
+        <div class="flash-message flash-error" role="alert" aria-live="assertive"
+             th:if="${flashError != null}" th:text="${flashError}"></div>
+        <div class="flash-message flash-warning" role="status" aria-live="polite"
+             th:if="${flashWarning != null}" th:text="${flashWarning}"></div>
         <a class="back-link" th:href="@{/admin}">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
             Back to workspace
@@ -159,5 +165,14 @@
         <span>TRUST BEYOND BORDERS.</span>
     </footer>
 </div>
+<script>
+    document.querySelectorAll(".flash-message").forEach((message) => {
+        window.setTimeout(() => {
+            message.classList.add("is-hiding");
+            message.addEventListener("transitionend", () => message.remove(), { once: true });
+            window.setTimeout(() => message.remove(), 700);
+        }, 10000);
+    });
+</script>
 </body>
 </html>
