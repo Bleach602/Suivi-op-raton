@@ -10,25 +10,3 @@
 @media(max-width:600px){.site-header{width:calc(100% - 28px);min-height:72px;gap:12px}.brand-logo{width:clamp(150px,44vw,200px)}.client-name{font-size:11px}.client-id{font-size:10px}.header-client{gap:12px}.logout-link{width:34px;height:34px}.main-content{width:calc(100% - 28px);padding:28px 0 40px}.bubble{padding:20px 18px;margin-bottom:12px}.bubble-hero{padding:22px 18px 20px}.bubble-title{font-size:16px;margin-bottom:14px}.detail-row{grid-template-columns:1fr;gap:3px;padding:10px 0}.detail-row dt{margin-bottom:2px}.actions-row{flex-direction:column;align-items:stretch}.btn-primary{width:100%}.support-note{text-align:center}.site-footer{width:calc(100% - 28px);flex-direction:column;align-items:flex-start;gap:8px}.footer-slogan{font-size:10px}}
 @media(max-width:390px){.demo-banner{font-size:10px}.brand-logo{width:135px}.client-name{font-size:10px}.amount-value{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
-
-
-/* Dynamic operation status and public status history */
-.status-creee { color: var(--gold-ink); background: #FAF6EC; }
-.status-en_cours { color: #245A91; background: #EDF4FB; }
-.status-en_livraison { color: #365F73; background: #EDF5F6; }
-.status-bloquee { color: #9B3434; background: #FBEFEF; }
-.status-terminee { color: #286044; background: #EDF6F0; }
-.status-creee .status-dot { background: var(--gold); }
-.status-en_cours .status-dot, .status-en_livraison .status-dot { background: #3976AD; }
-.status-bloquee .status-dot { background: #B74747; }
-.status-terminee .status-dot { background: #3A815B; }
-.status-history { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-.history-entry { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; padding: 0 0 20px; }
-.history-entry:not(:last-child)::after { position: absolute; top: 13px; bottom: 0; left: 6px; width: 1px; background: var(--line); content: ""; }
-.history-marker { position: relative; z-index: 1; width: 13px; height: 13px; margin-top: 4px; border: 3px solid #E9DDBF; border-radius: 50%; background: var(--gold); }
-.history-content { display: grid; gap: 3px; }
-.history-content strong { color: var(--navy); font-size: 13px; }
-.history-transition, .history-date, .empty-history { color: var(--muted); font-size: 12px; }
-.history-date { font-variant-numeric: tabular-nums; }
-.empty-history { margin: 0; }
-@media(max-width:600px) { .history-entry { padding-bottom: 17px; } }

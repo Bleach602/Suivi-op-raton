@@ -289,3 +289,15 @@ body { font-size:16px; line-height:1.6; }
 }
 .login-submit:disabled { background:#68778b; border-color:#68778b; }
 .password-toggle:disabled { pointer-events:none; }
+
+
+.tracking-not-found {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    color: #8F3434;
+    background: #FBEEEE;
+    border: 1px solid #EBCACA;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1.5;
+}
