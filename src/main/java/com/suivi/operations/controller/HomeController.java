@@ -1,6 +1,9 @@
 package com.suivi.operations.controller;
 
 import com.suivi.operations.config.TrackingAttemptFilter;
+import com.suivi.operations.dto.HistoriqueDTO;
+import com.suivi.operations.dto.OperationDetailDTO;
+import com.suivi.operations.model.StatutOperation;
 import com.suivi.operations.service.AttemptLimitService;
 import com.suivi.operations.service.OperationService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.time.Duration;
+import java.time.format.DateTimeFormatter;
 import java.util.regex.Pattern;
 
 @Controller
@@ -20,6 +24,8 @@ public class HomeController {
 
     private static final Pattern TRACKING_REFERENCE =
             Pattern.compile("^TRN-\\d{14}-\\d{6}$");
+    private static final DateTimeFormatter DISPLAY_DATE =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
 
     private final OperationService operationService;
     private final AttemptLimitService attemptLimitService;
@@ -36,7 +42,11 @@ public class HomeController {
     }
 
     @GetMapping("/tracking")
-    public String tracking() {
+    public String tracking(
+            @RequestParam(name = "notFound", required = false) boolean notFound,
+            Model model
+    ) {
+        model.addAttribute("trackingNotFound", notFound);
         return "tracking";
     }
 
@@ -72,17 +82,64 @@ public class HomeController {
     }
 
     @GetMapping("/tracking/result")
-    public String trackingResult(@RequestParam(name = "code", required = false) String code,
-                                 Model model) {
+    public String trackingResult(
+            @RequestParam(name = "code", required = false) String code,
+            Model model
+    ) {
         String normalized = code == null ? "" : code.trim().toUpperCase();
-        model.addAttribute("trackingCode",
-                TRACKING_REFERENCE.matcher(normalized).matches()
-                        ? normalized : "TRN-20261231170548-870874");
+        if (!TRACKING_REFERENCE.matcher(normalized).matches()) {
+            return "redirect:/tracking?notFound";
+        }
+
+        OperationDetailDTO operation = operationService.rechercherParReference(normalized);
+        if (operation == null) {
+            return "redirect:/tracking?notFound";
+        }
+
+        model.addAttribute("operation", operation);
+        model.addAttribute("trackingCode", operation.codeSuivi());
+        model.addAttribute("statusLabel", libelleStatut(operation.statut()));
+        model.addAttribute("statusClass", operation.statut().name().toLowerCase());
+        model.addAttribute("creationDate", DISPLAY_DATE.format(operation.dateCreation()));
+        model.addAttribute("updateDate", DISPLAY_DATE.format(operation.dateMaj()));
+        model.addAttribute("history", operation.historique().stream()
+                .map(this::formaterHistorique)
+                .toList());
+
         return "public/resultat";
     }
 
     @GetMapping("/tracking/result/swift")
     public String swiftPreview() {
         return "public/swift-mt103";
+    }
+
+    private HistoriqueAffichage formaterHistorique(HistoriqueDTO historique) {
+        String ancienStatut = historique.ancienStatut() == null
+                ? "—"
+                : libelleStatut(historique.ancienStatut());
+
+        return new HistoriqueAffichage(
+                ancienStatut,
+                libelleStatut(historique.nouveauStatut()),
+                DISPLAY_DATE.format(historique.dateChangement())
+        );
+    }
+
+    private String libelleStatut(StatutOperation statut) {
+        return switch (statut) {
+            case CREEE -> "Créée";
+            case EN_COURS -> "En cours";
+            case EN_LIVRAISON -> "En livraison";
+            case BLOQUEE -> "Bloquée";
+            case TERMINEE -> "Terminée";
+        };
+    }
+
+    public record HistoriqueAffichage(
+            String ancienStatut,
+            String nouveauStatut,
+            String dateChangement
+    ) {
     }
 }
