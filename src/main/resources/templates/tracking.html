@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101d36">
+    <meta name="description" content="Track an operation securely with Prestige International Trust Bank.">
+    <title>Track your transfer | Prestige International Trust Bank</title>
+    <link rel="stylesheet" th:href="@{/css/tracking.css}">
+</head>
+<body>
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" role="img">
+                    <path d="M24 3.5 41 10v12.2c0 10.5-7.2 18.1-17 22.3C14.2 40.3 7 32.7 7 22.2V10L24 3.5Z"/>
+                    <path class="brand-mark-inner" d="M15 18.5h18M18 18.5v11m6-11v11m6-11v11M14 31h20M17 14h14"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <span class="brand-name">PRESTIGE <span>INTERNATIONAL</span></span>
+                <span class="brand-subtitle">TRUST BANK</span>
+            </span>
+        </a>
+
+        <a class="admin-link" th:href="@{/login}">
+            <span class="admin-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3 20 6v5.5c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5V6l8-3Z"/>
+                    <path d="M9.5 12.2 11.3 14l3.6-4"/>
+                </svg>
+            </span>
+            <span>Admin access</span>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <section class="intro">
+            <span class="eyebrow"><span class="eyebrow-line"></span> INTERNATIONAL TRANSFER TRACKING</span>
+            <h1>Track your <span>transfer.</span></h1>
+            <p class="intro-text">
+                Stay informed at every step. Enter your unique tracking reference
+                to view the latest status of your operation.
+            </p>
+        </section>
+
+        <section class="tracking-card" aria-labelledby="tracking-title">
+            <div class="card-heading">
+                <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="10.8" cy="10.8" r="6.8"/>
+                        <path d="m16 16 5 5M8 10.8h5.6M10.8 8v5.6"/>
+                    </svg>
+                </span>
+                <div>
+                    <h2 id="tracking-title">Track an operation</h2>
+                    <p>Enter the reference provided by our team.</p>
+                </div>
+            </div>
+
+            <form class="tracking-form" th:action="@{/tracking}" method="get">
+                <label for="tracking-code">Tracking number</label>
+                <div class="input-wrap">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="16" rx="3"/>
+                        <path d="M8 9h8M8 12h5M8 15h8"/>
+                    </svg>
+                    <input
+                            id="tracking-code"
+                            name="code"
+                            type="text"
+                            placeholder="e.g. PITB-2027-000001"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required>
+                </div>
+                <button type="submit" class="track-button">
+                    <span>Track now</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="card-footnote">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 20 6v5.5c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5V6l8-3Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Your reference is handled through a secure connection.</span>
+            </div>
+        </section>
+
+        <div class="help-line">
+            <span>Don't have a tracking number?</span>
+            <a href="mailto:support@prestige-trust.example">Contact our support team</a>
+        </div>
+
+        <div class="trust-points" aria-label="Service commitments">
+            <div class="trust-point">
+                <span class="trust-point-icon">01</span>
+                <span>Secure tracking</span>
+            </div>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <div class="trust-point">
+                <span class="trust-point-icon">02</span>
+                <span>Status updates</span>
+            </div>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <div class="trust-point">
+                <span class="trust-point-icon">03</span>
+                <span>Dedicated assistance</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span>© <span th:text="${#dates.year(#dates.createNow())}">2027</span> Prestige International Trust Bank</span>
+        <span class="footer-slogan">TRUST BEYOND BORDERS.</span>
+    </footer>
+</div>
+</body>
+</html>
