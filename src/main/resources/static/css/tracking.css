@@ -357,12 +357,12 @@ a {
     font-size: 12px;
 }
 
-.help-line a {
+.help-link {
     color: #9a7b3d;
     font-weight: 700;
 }
 
-.help-line a:hover {
+.help-link:hover {
     color: var(--navy);
     text-decoration: underline;
     text-underline-offset: 3px;
