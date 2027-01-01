@@ -8,6 +8,11 @@ public class HomeController {
 
     @GetMapping("/")
     public String home() {
-        return "index";
+        return "redirect:/tracking";
+    }
+
+    @GetMapping("/tracking")
+    public String tracking() {
+        return "tracking";
     }
 }
