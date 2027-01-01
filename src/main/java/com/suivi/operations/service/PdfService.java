@@ -155,7 +155,7 @@ public class PdfService {
         document.add(paragraph);
     }
 
-    private PdfPTable table(int columns) {
+    private PdfPTable table(int columns) throws DocumentException {
         PdfPTable table = new PdfPTable(columns);
         table.setWidthPercentage(100);
         if (columns == 2) {
