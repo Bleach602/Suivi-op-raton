@@ -68,7 +68,7 @@
                     <div class="field-group">
                         <label for="telephone">International phone number <b>*</b></label>
                         <input id="telephone" type="tel" th:field="*{telephone}" placeholder="+237690000000"
-                               inputmode="tel" autocomplete="tel" pattern="\\+[1-9][0-9]{7,14}" required>
+                               inputmode="tel" autocomplete="tel" pattern="[+][1-9][0-9]{7,14}" required>
                         <small class="field-hint">Include the country calling code, without spaces. Example: +237690000000.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('telephone')}" th:errors="*{telephone}"></small>
                     </div>
