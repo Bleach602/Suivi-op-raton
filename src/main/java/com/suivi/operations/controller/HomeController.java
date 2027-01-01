@@ -15,4 +15,9 @@ public class HomeController {
     public String tracking() {
         return "tracking";
     }
+
+    @GetMapping("/tracking/result")
+    public String trackingResult() {
+        return "public/resultat";
+    }
 }
