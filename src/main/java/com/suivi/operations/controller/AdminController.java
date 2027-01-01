@@ -36,9 +36,7 @@ public class AdminController {
 
     @GetMapping("/operations/new")
     public String newOperation(Model model) {
-        model.addAttribute("operationForm", new OperationFormDTO(
-                "", "", "", "", "", null, "USD"
-        ));
+        model.addAttribute("operationForm", formulaireVide());
         return "admin/new-operation";
     }
 
@@ -55,18 +53,21 @@ public class AdminController {
 
         try {
             Operation operation = operationService.creerOperation(formulaire, administrateur.getUsername());
-            String urlSuivi = UriComponentsBuilder
-                    .fromUriString(ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString())
-                    .path("/tracking")
-                    .queryParam("code", operation.getCodeSuivi())
-                    .build()
-                    .toUriString();
-
             model.addAttribute("operationCreee", operation);
-            model.addAttribute("qrCodeDataUri", qrCodeService.genererDataUri(urlSuivi));
-            model.addAttribute("operationForm", new OperationFormDTO(
-                    "", "", "", "", "", null, "USD"
-            ));
+            model.addAttribute("operationForm", formulaireVide());
+
+            try {
+                String urlSuivi = UriComponentsBuilder
+                        .fromUriString(ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString())
+                        .path("/tracking")
+                        .queryParam("code", operation.getCodeSuivi())
+                        .build()
+                        .toUriString();
+
+                model.addAttribute("qrCodeDataUri", qrCodeService.genererDataUri(urlSuivi));
+            } catch (IllegalStateException exception) {
+                model.addAttribute("qrCodeError", "The operation was saved, but the QR code could not be generated.");
+            }
         } catch (IllegalStateException exception) {
             model.addAttribute("creationError", exception.getMessage());
         }
@@ -82,5 +83,9 @@ public class AdminController {
     @GetMapping("/history")
     public String history() {
         return "admin/history";
+    }
+
+    private OperationFormDTO formulaireVide() {
+        return new OperationFormDTO("", "", "", "", "", null, "USD");
     }
 }
