@@ -36,7 +36,7 @@
             <div class="status-block">
                 <span class="field-label">CURRENT STATUS</span>
                 <span class="status-badge"
-                      th:classappend="${operation.statut.name() == 'TERMINEE'} ? ' status-complete' : (${operation.statut.name() == 'BLOQUEE'} ? ' status-hold' : ' status-progress')"
+                      th:classappend="${operation.statut.name() == 'TERMINEE' ? 'status-complete' : (operation.statut.name() == 'BLOQUEE' ? 'status-hold' : 'status-progress')}"
                       th:switch="${operation.statut.name()}">
                     <span th:case="'CREEE'">Created</span>
                     <span th:case="'EN_COURS'">Processing</span>
@@ -63,19 +63,19 @@
                 <div class="progress-line"><span
                         th:style="'width:' + ${operation.statut.name() == 'CREEE' ? 8 : (operation.statut.name() == 'EN_COURS' ? 50 : (operation.statut.name() == 'EN_LIVRAISON' ? 78 : 100))} + '%'"></span></div>
                 <div class="progress-stages">
-                    <div class="progress-stage" th:classappend="${operation.statut.name() != 'CREEE'} ? ' is-done' : ' is-current'">
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'CREEE' ? 'is-current' : 'is-done'}">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>Created</span>
                     </div>
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_COURS' or operation.statut.name() == 'EN_LIVRAISON' or operation.statut.name() == 'TERMINEE'} ? ' is-current' : ''">
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_COURS' ? 'is-current' : (operation.statut.name() == 'EN_LIVRAISON' or operation.statut.name() == 'TERMINEE' ? 'is-done' : '')}">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>Processing</span>
                     </div>
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_LIVRAISON' or operation.statut.name() == 'TERMINEE'} ? ' is-current' : ''">
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_LIVRAISON' ? 'is-current' : (operation.statut.name() == 'TERMINEE' ? 'is-done' : '')}">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>In transit</span>
                     </div>
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'TERMINEE'} ? ' is-current is-done' : ''">
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'TERMINEE' ? 'is-current is-done' : ''}">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>Completed</span>
                     </div>
