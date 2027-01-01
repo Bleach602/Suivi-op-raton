@@ -2,24 +2,26 @@
     "use strict";
 
     const modal = document.getElementById("login-modal");
-    const openButtons = document.querySelectorAll("[data-open-login]");
-    const closeButtons = document.querySelectorAll("[data-close-login]");
-    const passwordInput = document.getElementById("login-password");
-    const passwordToggle = document.querySelector("[data-toggle-password]");
-    const usernameInput = document.getElementById("login-username");
-    let previousFocus = null;
-
     if (!modal) return;
 
+    const openButtons = document.querySelectorAll("[data-open-login]");
+    const closeButtons = document.querySelectorAll("[data-close-login]");
+    const usernameInput = document.getElementById("login-username");
+    const passwordInput = document.getElementById("login-password");
+    const passwordToggle = document.querySelector("[data-toggle-password]");
+    let previousFocus = null;
+
     const openModal = () => {
+        if (modal.classList.contains("is-open")) return;
         previousFocus = document.activeElement;
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
-        window.setTimeout(() => usernameInput?.focus(), 80);
+        window.setTimeout(() => usernameInput?.focus(), 120);
     };
 
     const closeModal = () => {
+        if (!modal.classList.contains("is-open")) return;
         modal.classList.remove("is-open");
         modal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
@@ -34,31 +36,24 @@
     });
 
     document.addEventListener("keydown", (event) => {
-        const isShortcut = (event.ctrlKey || event.metaKey)
-            && event.shiftKey
+        const shortcut = (event.ctrlKey || event.metaKey) && event.shiftKey
             && event.key.toLowerCase() === "k";
 
-        if (isShortcut) {
+        if (shortcut) {
             event.preventDefault();
-            if (modal.classList.contains("is-open")) closeModal();
-            else openModal();
-        }
-
-        if (event.key === "Escape" && modal.classList.contains("is-open")) {
+            modal.classList.contains("is-open") ? closeModal() : openModal();
+        } else if (event.key === "Escape" && modal.classList.contains("is-open")) {
             closeModal();
         }
     });
 
     passwordToggle?.addEventListener("click", () => {
-        const isPassword = passwordInput.type === "password";
-        passwordInput.type = isPassword ? "text" : "password";
-        passwordToggle.textContent = isPassword ? "Hide" : "Show";
-        passwordToggle.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
-        passwordToggle.setAttribute("aria-pressed", String(isPassword));
+        const reveal = passwordInput.type === "password";
+        passwordInput.type = reveal ? "text" : "password";
+        passwordToggle.setAttribute("aria-pressed", String(reveal));
+        passwordToggle.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+        passwordInput.focus({ preventScroll: true });
     });
 
-    // Reopen the dialog when Spring Security returns a login error or logout notice.
-    if (modal.querySelector(".login-error, .login-logout")) {
-        openModal();
-    }
+    if (modal.querySelector(".login-error, .login-logout")) openModal();
 })();
