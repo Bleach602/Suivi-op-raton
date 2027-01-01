@@ -278,3 +278,14 @@ body { font-size:16px; line-height:1.6; }
  .language-label strong { font-size:11px; }
  .support-label { font-size:11px; }
 }
+
+
+/* Login lockout feedback: visible countdown and disabled controls */
+.login-lock-countdown { display:block; margin-top:5px; font-family:var(--mono); font-size:11px; }
+.login-lock-countdown strong { font-weight:600; }
+.login-form button:disabled, .login-form input:disabled {
+    opacity:.58;
+    cursor:not-allowed;
+}
+.login-submit:disabled { background:#68778b; border-color:#68778b; }
+.password-toggle:disabled { pointer-events:none; }

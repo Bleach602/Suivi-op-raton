@@ -7,6 +7,10 @@
     const usernameInput = document.getElementById("login-username");
     const passwordInput = document.getElementById("login-password");
     const passwordToggle = document.querySelector("[data-toggle-password]");
+    const loginForm = modal?.querySelector(".login-form");
+    const loginSubmit = loginForm?.querySelector(".login-submit");
+    const loginLocked = modal?.querySelector(".login-locked");
+    const loginCountdown = document.getElementById("login-retry-countdown");
     const trackingForm = document.querySelector(".tracking-form");
     const trackingInput = document.getElementById("tracking-code");
     const trackButton = trackingForm?.querySelector(".track-button");
@@ -17,6 +21,7 @@
     const retryCountdown = document.getElementById("retry-countdown");
     let previousFocus = null;
     let retryInterval = null;
+    let loginRetryInterval = null;
 
     const verificationSteps = [
         { title: "Analyst in process", description: "Connecting to secure routine core." },
@@ -27,6 +32,35 @@
     ];
 
     const wait = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+
+    const startLoginCountdown = () => {
+        if (!loginLocked || !loginCountdown || !loginForm) return;
+        let remaining = Number(loginCountdown.textContent.trim());
+        if (!Number.isFinite(remaining) || remaining <= 0) return;
+
+        const setLoginAvailability = (disabled) => {
+            if (loginSubmit) loginSubmit.disabled = disabled;
+            if (usernameInput) usernameInput.disabled = disabled;
+            if (passwordInput) passwordInput.disabled = disabled;
+            if (passwordToggle) passwordToggle.disabled = disabled;
+        };
+
+        setLoginAvailability(true);
+        window.clearInterval(loginRetryInterval);
+
+        const tick = () => {
+            loginCountdown.textContent = String(Math.max(0, remaining));
+            if (remaining <= 0) {
+                window.clearInterval(loginRetryInterval);
+                setLoginAvailability(false);
+                return;
+            }
+            remaining -= 1;
+        };
+
+        tick();
+        loginRetryInterval = window.setInterval(tick, 1000);
+    };
 
     const openModal = () => {
         if (!modal || modal.classList.contains("is-open")) return;
@@ -167,5 +201,6 @@
         runVerification();
     });
 
+    startLoginCountdown();
     if (modal?.querySelector(".login-error, .login-logout")) openModal();
 })();

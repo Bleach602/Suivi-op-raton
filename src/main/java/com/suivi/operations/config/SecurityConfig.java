@@ -33,8 +33,10 @@ public class SecurityConfig {
                     "login", TrackingAttemptFilter.loginIdentity(request),
                     TrackingAttemptFilter.LOGIN_DELAYS);
 
+            long seconds = Math.max(1, (delay.toMillis() + 999) / 1000);
             String redirect = request.getContextPath()
-                    + (delay.isZero() ? "/tracking?error" : "/tracking?locked");
+                    + (delay.isZero() ? "/tracking?error"
+                    : "/tracking?locked&loginWait=" + seconds);
             response.sendRedirect(redirect);
         };
     }

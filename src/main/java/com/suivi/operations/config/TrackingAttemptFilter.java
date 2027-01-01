@@ -44,8 +44,10 @@ public class TrackingAttemptFilter extends OncePerRequestFilter {
         String identity = loginIdentity(request);
         Duration remaining = attemptLimitService.remaining("login", identity);
         if (!remaining.isZero()) {
-            response.setHeader("Retry-After", Long.toString(Math.max(1, remaining.toSeconds())));
-            response.sendRedirect(request.getContextPath() + "/tracking?locked");
+            long seconds = Math.max(1, (remaining.toMillis() + 999) / 1000);
+            response.setHeader("Retry-After", Long.toString(seconds));
+            response.sendRedirect(request.getContextPath()
+                    + "/tracking?locked&loginWait=" + seconds);
             return;
         }
         filterChain.doFilter(request, response);

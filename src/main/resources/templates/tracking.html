@@ -113,7 +113,10 @@
             <h2 id="login-title">Welcome back.</h2>
             <p class="modal-description" id="login-description">Sign in with your authorised credentials to continue.</p>
 
-            <div class="login-error login-locked" role="alert" th:if="${param.locked}">You have reached the maximum number of sign-in attempts. Please wait before trying again.</div>
+            <div class="login-error login-locked" role="alert" th:if="${param.locked}">
+                You have reached the maximum number of sign-in attempts. Please wait before trying again.
+                <span class="login-lock-countdown">You can try again in <strong id="login-retry-countdown" th:text="${param.loginWait != null ? param.loginWait[0] : '15'}">15</strong> seconds.</span>
+            </div>
             <div class="login-error" role="alert" th:if="${param.error != null and param.locked == null}">The username or password is incorrect. Please try again.</div>
             <div class="login-logout" role="status" th:if="${param.logout}">You have been signed out successfully.</div>
 
