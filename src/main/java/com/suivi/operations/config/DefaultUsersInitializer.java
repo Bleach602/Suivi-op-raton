@@ -78,8 +78,8 @@ public class DefaultUsersInitializer implements ApplicationRunner {
             throw new IllegalStateException("Les adresses email des deux comptes initiaux doivent être différentes.");
         }
 
-        if (adminPassword.length() < 12 || systemPassword.length() < 12) {
-            throw new IllegalStateException("Les mots de passe initiaux doivent contenir au moins 12 caractères.");
+        if (adminPassword.length() < 8 || systemPassword.length() < 8) {
+            throw new IllegalStateException("Les mots de passe initiaux doivent contenir au moins 8 caractères.");
         }
     }
 
