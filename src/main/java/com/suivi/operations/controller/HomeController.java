@@ -20,4 +20,9 @@ public class HomeController {
     public String trackingResult() {
         return "public/resultat";
     }
+
+    @GetMapping("/tracking/result/swift")
+    public String swiftPreview() {
+        return "public/swift-mt103";
+    }
 }
