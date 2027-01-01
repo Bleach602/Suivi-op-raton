@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10294F">
+    <meta name="description" content="View the latest progress of your operation with Prestige International Trust Bank.">
+    <title>Transfer status | Prestige International Trust Bank</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
+    <link rel="stylesheet" th:href="@{/css/tracking-result.css}">
+</head>
+<body>
+<div class="result-page">
+    <header class="site-header">
+        <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank — tracking home">
+            <img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank">
+        </a>
+        <a class="back-link" th:href="@{/tracking}">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
+            <span>New tracking search</span>
+        </a>
+    </header>
+
+    <main class="main-content">
+        <div class="page-intro">
+            <p class="eyebrow">INTERNATIONAL TRANSFER TRACKING</p>
+            <h1>Operation <span>overview</span></h1>
+            <p class="intro-copy">The latest information recorded for your tracking reference.</p>
+        </div>
+
+        <section class="reference-panel" aria-label="Tracking reference">
+            <div class="reference-copy">
+                <span class="field-label">TRACKING REFERENCE</span>
+                <strong class="reference-code" th:text="${operation.codeSuivi}">PITB-2027-000101</strong>
+            </div>
+            <div class="status-block">
+                <span class="field-label">CURRENT STATUS</span>
+                <span class="status-badge"
+                      th:classappend="${operation.statut.name() == 'TERMINEE'} ? ' status-complete' : (${operation.statut.name() == 'BLOQUEE'} ? ' status-hold' : ' status-progress')"
+                      th:switch="${operation.statut.name()}">
+                    <span th:case="'CREEE'">Created</span>
+                    <span th:case="'EN_COURS'">Processing</span>
+                    <span th:case="'EN_LIVRAISON'">In transit</span>
+                    <span th:case="'BLOQUEE'">On hold</span>
+                    <span th:case="'TERMINEE'">Completed</span>
+                    <span th:case="*" th:text="${operation.statut}">Processing</span>
+                </span>
+            </div>
+        </section>
+
+        <section class="progress-card" aria-labelledby="progress-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">TRANSFER PROGRESS</p>
+                    <h2 id="progress-title">Where things stand</h2>
+                </div>
+                <span class="live-indicator"><i aria-hidden="true"></i> Latest recorded status</span>
+            </div>
+
+            <div class="progress-track"
+                 th:classappend="${operation.statut.name() == 'BLOQUEE'} ? ' is-on-hold' : ''"
+                 th:if="${operation.statut.name() != 'BLOQUEE'}">
+                <div class="progress-line"><span
+                        th:style="'width:' + ${operation.statut.name() == 'CREEE' ? 8 : (operation.statut.name() == 'EN_COURS' ? 50 : (operation.statut.name() == 'EN_LIVRAISON' ? 78 : 100))} + '%'"></span></div>
+                <div class="progress-stages">
+                    <div class="progress-stage" th:classappend="${operation.statut.name() != 'CREEE'} ? ' is-done' : ' is-current'">
+                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                        <span>Created</span>
+                    </div>
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_COURS' or operation.statut.name() == 'EN_LIVRAISON' or operation.statut.name() == 'TERMINEE'} ? ' is-current' : ''">
+                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                        <span>Processing</span>
+                    </div>
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_LIVRAISON' or operation.statut.name() == 'TERMINEE'} ? ' is-current' : ''">
+                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                        <span>In transit</span>
+                    </div>
+                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'TERMINEE'} ? ' is-current is-done' : ''">
+                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                        <span>Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hold-notice" th:if="${operation.statut.name() == 'BLOQUEE'}" role="status">
+                <span class="hold-icon" aria-hidden="true">!</span>
+                <div>
+                    <strong>This operation is currently on hold.</strong>
+                    <p>Processing has been paused. Please refer to the latest update below or contact the institution through your usual channel.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline-card" aria-labelledby="timeline-title">
+            <div class="section-heading timeline-heading">
+                <div>
+                    <p class="section-kicker">OPERATION HISTORY</p>
+                    <h2 id="timeline-title">Status updates</h2>
+                </div>
+                <span class="update-count" th:text="${#lists.size(historique)} + ' updates'">3 updates</span>
+            </div>
+
+            <ol class="timeline">
+                <li class="timeline-item" th:each="event, iteration : ${historique}">
+                    <span class="timeline-marker" th:classappend="${iteration.first} ? ' is-latest'">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>
+                    </span>
+                    <div class="timeline-content">
+                        <div class="timeline-title-row">
+                            <h3 th:switch="${event.nouveauStatut.name()}">
+                                <span th:case="'CREEE'">Operation created</span>
+                                <span th:case="'EN_COURS'">Processing started</span>
+                                <span th:case="'EN_LIVRAISON'">Operation in transit</span>
+                                <span th:case="'BLOQUEE'">Operation put on hold</span>
+                                <span th:case="'TERMINEE'">Operation completed</span>
+                                <span th:case="*" th:text="${event.nouveauStatut}">Status updated</span>
+                            </h3>
+                            <time th:text="${#temporals.format(event.dateChangement, 'dd MMM yyyy · HH:mm')}">01 Jan 2027 · 10:30</time>
+                        </div>
+                        <p th:if="${event.commentaire != null and !#strings.isEmpty(event.commentaire)}"
+                           th:text="${event.commentaire}">The operation status has been updated.</p>
+                        <p class="timeline-default" th:unless="${event.commentaire != null and !#strings.isEmpty(event.commentaire)}">
+                            The operation record was updated.
+                        </p>
+                    </div>
+                </li>
+                <li class="timeline-empty" th:if="${#lists.isEmpty(historique)}">
+                    No status update is available yet.
+                </li>
+            </ol>
+            <p class="timeline-footnote">Updates are displayed in the order recorded by the institution.</p>
+        </section>
+
+        <section class="summary-card" aria-labelledby="summary-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">TRANSFER SUMMARY</p>
+                    <h2 id="summary-title">Operation details</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="field-label">SENDER</span>
+                    <strong th:text="${operation.expediteurNom}">Sender name</strong>
+                </div>
+                <div class="summary-item">
+                    <span class="field-label">RECIPIENT</span>
+                    <strong th:text="${operation.destinataireNom}">Recipient name</strong>
+                </div>
+                <div class="summary-item summary-description">
+                    <span class="field-label">DESCRIPTION</span>
+                    <strong th:text="${operation.description != null and !#strings.isEmpty(operation.description)} ? ${operation.description} : 'Not specified'">Operation description</strong>
+                </div>
+            </div>
+            <p class="privacy-note">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="7.5" width="11" height="8" rx="1.5"/><path d="M6 7.5V5a3 3 0 0 1 6 0v2.5"/></svg>
+                Personal contact and banking details are not displayed on this public tracking page.
+            </p>
+        </section>
+
+        <div class="page-actions">
+            <a class="primary-action" th:href="@{/tracking/details(code=${operation.codeSuivi})}">
+                <span>View operation details</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13m-5-5 5 5-5 5"/></svg>
+            </a>
+            <a class="secondary-action" th:href="@{/tracking}">Track another operation</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span>© <span th:text="${#dates.year(#dates.createNow())}">2027</span> Prestige International Trust Bank</span>
+        <span class="footer-slogan">TRUST BEYOND BORDERS.</span>
+    </footer>
+</div>
+</body>
+</html>
