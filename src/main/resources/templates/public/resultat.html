@@ -3,41 +3,41 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10294F"><meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Maquette statique de présentation. Données fictives non vérifiées.">
-<title>Détails du virement | Prestige International Trust Bank</title>
+<meta name="description" content="Consultation des informations enregistrées pour une référence de suivi.">
+<title>Détails de l'opération | Prestige International Trust Bank</title>
 <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" th:href="@{/css/tracking-result.css}"><script th:src="@{/js/tracking-result.js}" defer></script>
 </head>
 <body><div class="page-shell">
-<div class="demo-banner" role="note"><strong>MAQUETTE DE PRÉSENTATION</strong><span>DONNÉES FICTIVES — NON VÉRIFIÉES ET NON CONNECTÉES À UN SYSTÈME BANCAIRE.</span></div>
+<div class="demo-banner" role="note"><strong>ENVIRONNEMENT DE DÉMONSTRATION</strong><span>INFORMATIONS ISSUES DE LA BASE PITB — ELLES NE CONSTITUENT PAS UNE PREUVE NI UNE CONFIRMATION BANCAIRE.</span></div>
 <header class="site-header">
 <a class="brand" th:href="@{/tracking}" aria-label="Retour au suivi"><img class="brand-logo" th:src="@{/img/pitb-logo.svg}" src="/img/pitb-logo.svg" alt="Prestige International Trust Bank"></a>
-<div class="header-client"><div class="client-meta"><span class="client-name">PALESSONGA MAXIME</span><span class="client-id">Profil de démonstration</span></div>
+<div class="header-client"><div class="client-meta"><span class="client-name" th:text="${operation.destinataireNom}">Nom du bénéficiaire</span><span class="client-id">Bénéficiaire enregistré</span></div>
 <a class="logout-link" th:href="@{/tracking}" aria-label="Quitter les détails et revenir au suivi" title="Retour au suivi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg></a></div>
 </header>
 <main class="main-content">
-<section class="intro" aria-labelledby="page-title"><p class="eyebrow">SUIVI DE VIREMENT</p><h1 id="page-title">Détails du virement</h1>
-<div class="reference-line"><span class="reference-label">Référence</span><code class="reference-code" id="tracking-reference" th:text="${trackingCode}">TRN-20261231170548-870874</code><button class="copy-btn" type="button" data-copy-reference aria-label="Copier la référence"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 13V4.5A1.5 1.5 0 0 1 5.5 3H13"/></svg></button><span class="copy-feedback" role="status" aria-live="polite"></span></div></section>
-<section class="bubble bubble-hero" aria-labelledby="amount-title"><div class="status-row"><span class="status-badge status-pending"><i class="status-dot" aria-hidden="true"></i>En attente de confirmation</span></div>
-<div class="amount-block"><span class="field-label" id="amount-title">Montant du virement</span><strong class="amount-value">37 500 000,00 <span class="currency">USD</span></strong><span class="amount-caption">Virement international — exemple fictif</span></div></section>
-<section class="bubble" aria-labelledby="parties-title"><h2 class="bubble-title" id="parties-title">Parties et échéance</h2><dl class="detail-list">
-<div class="detail-row"><dt class="field-label">Donneur d’ordre</dt><dd class="field-value">Lauder Ronald Steven</dd></div>
-<div class="detail-row"><dt class="field-label">Bénéficiaire</dt><dd class="field-value field-value-strong">PALESSONGA MAXIME</dd></div>
-<div class="detail-row"><dt class="field-label">Date d’émission</dt><dd class="field-value numeric">31/12/2026 à 12:05</dd></div>
-<div class="detail-row" id="estimated-block" data-deadline="2027-01-02T10:20:00"><dt class="field-label">Arrivée estimée</dt><dd class="field-value"><span class="countdown" data-countdown></span><span class="estimated-date">02/01/2027 à 10:20</span></dd></div>
+<section class="intro" aria-labelledby="page-title"><p class="eyebrow">SUIVI D'OPÉRATION</p><h1 id="page-title">Détails de l'opération</h1>
+<div class="reference-line"><span class="reference-label">Référence</span><code class="reference-code" id="tracking-reference" th:text="${trackingCode}">TRN-YYYYMMDDHHMMSS-XXXXXX</code><button class="copy-btn" type="button" data-copy-reference aria-label="Copier la référence"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 13V4.5A1.5 1.5 0 0 1 5.5 3H13"/></svg></button><span class="copy-feedback" role="status" aria-live="polite"></span></div></section>
+<section class="bubble bubble-hero" aria-labelledby="amount-title"><div class="status-row"><span class="status-badge" th:classappend="' status-' + ${statusClass}"><i class="status-dot" aria-hidden="true"></i><span th:text="${statusLabel}">Statut</span></span></div>
+<div class="amount-block"><span class="field-label" id="amount-title">Montant de l'opération</span><strong class="amount-value"><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'WHITESPACE', 2, 'COMMA')}">0,00</span> <span class="currency" th:text="${operation.devise}">USD</span></strong><span class="amount-caption" th:text="${operation.description != null and !#strings.isEmpty(operation.description) ? operation.description : 'Opération enregistrée dans le système PITB'}">Description de l'opération</span></div></section>
+<section class="bubble" aria-labelledby="parties-title"><h2 class="bubble-title" id="parties-title">Parties et dates</h2><dl class="detail-list">
+<div class="detail-row"><dt class="field-label">Donneur d'ordre</dt><dd class="field-value" th:text="${operation.expediteurNom}">Nom de l'expéditeur</dd></div>
+<div class="detail-row"><dt class="field-label">Bénéficiaire</dt><dd class="field-value field-value-strong" th:text="${operation.destinataireNom}">Nom du bénéficiaire</dd></div>
+<div class="detail-row"><dt class="field-label">Date de création</dt><dd class="field-value numeric" th:text="${creationDate}">—</dd></div>
+<div class="detail-row"><dt class="field-label">Dernière mise à jour</dt><dd class="field-value numeric" th:text="${updateDate}">—</dd></div>
 </dl></section>
-<section class="bubble" aria-labelledby="bank-title"><h2 class="bubble-title" id="bank-title">Détails bancaires</h2><dl class="detail-list">
-<div class="detail-row"><dt class="field-label">Banque bénéficiaire</dt><dd class="field-value">LCB BANK</dd></div>
-<div class="detail-row"><dt class="field-label">IBAN</dt><dd class="field-value field-value-mono"><span data-masked="CG39 •••• •••• •••• 281" data-full="CG3930012001262695500110281">CG39 •••• •••• •••• 281</span><button class="reveal-btn" type="button" data-reveal aria-label="Afficher l’IBAN" aria-expanded="false">Afficher</button></dd></div>
-<div class="detail-row"><dt class="field-label">BIC</dt><dd class="field-value field-value-mono"><span data-masked="CRAG••••XXX" data-full="CRAGCGCGXXX">CRAG••••XXX</span><button class="reveal-btn" type="button" data-reveal aria-label="Afficher le BIC" aria-expanded="false">Afficher</button></dd></div>
-<div class="detail-row"><dt class="field-label">Numéro de compte</dt><dd class="field-value field-value-mono"><span data-masked="2695••••102" data-full="26955001102">2695••••102</span><button class="reveal-btn" type="button" data-reveal aria-label="Afficher le numéro de compte" aria-expanded="false">Afficher</button></dd></div>
-</dl></section>
-<section class="bubble bubble-actions" aria-labelledby="actions-title"><h2 class="bubble-title" id="actions-title">Actions</h2><div class="actions-row">
-<a class="btn-primary" th:href="@{/tracking/result/documents/receipt}"><span>Télécharger le reçu de démonstration</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></a>
-<span class="btn-link support-note">Support non disponible dans cette maquette</span></div><p class="document-note">Ce document de démonstration ne constitue pas une preuve de transfert, de paiement ou de validation bancaire.</p></section>
+<section class="bubble" aria-labelledby="history-title"><h2 class="bubble-title" id="history-title">Historique des statuts</h2>
+<p class="empty-history" th:if="${#lists.isEmpty(history)}">Aucun changement de statut n'est enregistré pour le moment.</p>
+<ol class="status-history" th:if="${!#lists.isEmpty(history)}">
+<li class="history-entry" th:each="entry : ${history}">
+<div class="history-marker" aria-hidden="true"></div>
+<div class="history-content"><strong th:text="${entry.nouveauStatut}">Statut</strong><span class="history-transition" th:text="${entry.ancienStatut + ' → ' + entry.nouveauStatut}">Ancien statut → Nouveau statut</span><time class="history-date" th:text="${entry.dateChangement}">Date</time></div>
+</li>
+</ol></section>
+<section class="bubble bubble-actions" aria-labelledby="actions-title"><h2 class="bubble-title" id="actions-title">Documents</h2><p class="document-note">Les actions de téléchargement seront activées après validation des informations affichées sur cette page.</p><p class="document-note">Les documents proposés dans cet environnement resteront des spécimens de démonstration et ne constitueront pas des preuves de transfert ou de validation bancaire.</p></section>
 </main>
 <footer class="site-footer"><div class="footer-legal"><span>© 2027 Prestige International Trust Bank</span><nav aria-label="Informations légales"><a href="#legal-notice">Mentions légales</a><a href="#privacy-notice">Confidentialité</a><a href="#security-notice">Sécurité</a></nav>
-<p class="footer-regulatory" id="legal-notice">Maquette illustrative : aucun agrément, autorité de tutelle ou numéro d’autorisation bancaire n’est revendiqué.</p><span class="sr-only" id="privacy-notice">Les informations présentées sont fictives.</span><span class="sr-only" id="security-notice">Ne partagez pas d’informations bancaires réelles sur cette maquette.</span></div><span class="footer-slogan">TRUST BEYOND BORDERS.</span></footer>
+<p class="footer-regulatory" id="legal-notice">Maquette illustrative : aucun agrément, autorité de tutelle ou numéro d'autorisation bancaire n'est revendiqué.</p><span class="sr-only" id="privacy-notice">Les informations affichées sont celles enregistrées dans l'application.</span><span class="sr-only" id="security-notice">Ne partagez pas vos références de suivi.</span></div><span class="footer-slogan">TRUST BEYOND BORDERS.</span></footer>
 </div></body></html>
