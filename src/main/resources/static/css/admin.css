@@ -567,3 +567,24 @@ body { font-size:16px; line-height:1.6; }
     .form-actions { gap: 9px; }
     .secondary-button, .primary-button { min-height: 50px; }
 }
+
+
+/* Sign-out action — clear visual distinction from navigation */
+.logout-button {
+    padding: 10px 13px;
+    color: #A83232;
+    background: #FFF4F3;
+    border: 1px solid #E8C9C7;
+    border-radius: 4px;
+    font-weight: 700;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.logout-button:hover {
+    color: #FFFFFF;
+    background: #A83232;
+    border-color: #A83232;
+}
+.logout-button:focus-visible {
+    outline: 3px solid rgba(168, 50, 50, .22);
+    outline-offset: 2px;
+}
