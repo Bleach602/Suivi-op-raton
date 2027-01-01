@@ -52,7 +52,7 @@ public class Operation {
     @JoinColumn(name = "cree_par_id", nullable = false)
     private Utilisateur creePar;
 
-    protected Operation() {
+    public Operation() {
     }
 
     @PrePersist
