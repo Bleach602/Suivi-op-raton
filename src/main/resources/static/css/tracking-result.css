@@ -244,3 +244,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(181,138,50,.45);
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+
+/* Shared PITB typography and responsive account header */
+body { font-family:"Roboto","Helvetica Neue",Arial,sans-serif; }
+.site-header { position:sticky; top:0; z-index:8; background:rgba(255,255,255,.97); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.page-heading h1, .transaction-topline h2, .financial-summary-heading h2 { font-family:"Roboto","Helvetica Neue",Arial,sans-serif; }
+@media (max-width:600px) {
+ .site-header { width:calc(100% - 32px); min-height:76px; gap:12px; padding:10px 0; }
+ .brand img { width:clamp(145px,39vw,190px); }
+ .header-account { gap:10px; min-width:0; }
+ .customer-identity { min-width:0; }
+ .customer-identity strong { max-width:150px; overflow-wrap:anywhere; font-size:9px; }
+ .customer-identity span, .logout-link { font-size:9px; }
+ .header-divider { height:22px; }
+}
+@media (max-width:390px) {
+ .site-header { width:calc(100% - 24px); min-height:70px; gap:7px; }
+ .brand img { width:132px; }
+ .header-account { gap:6px; }
+ .customer-identity strong { max-width:112px; font-size:8px; }
+ .customer-identity span, .logout-link { font-size:8px; }
+}

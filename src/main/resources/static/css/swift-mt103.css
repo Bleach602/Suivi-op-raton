@@ -122,3 +122,13 @@ body {
     .notice, .download-area { display: none; }
     .paper { min-height: 0; border: 0; box-shadow: none; }
 }
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+
+/* PITB shared interface typography */
+.notice, .paper-header, .paper-footer, .download-button, .back-link { font-family:"Roboto",Arial,sans-serif; }
+@media (max-width:390px) {
+ .notice { padding:11px 10px; font-size:10px; }
+ .paper-header { overflow-wrap:anywhere; font-size:11px; }
+}

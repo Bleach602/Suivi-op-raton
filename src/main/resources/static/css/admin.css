@@ -197,3 +197,28 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+/* PITB typography and persistent responsive administration header */
+:root { --sans:"Roboto","Helvetica Neue",Arial,sans-serif; --serif:"Roboto","Helvetica Neue",Arial,sans-serif; --mono:"Roboto Mono","SFMono-Regular",Consolas,monospace; }
+body { font-family:var(--sans); }
+.admin-header { position:sticky; top:0; z-index:8; background:rgba(255,255,255,.97); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.welcome-block h1, .workspace-heading h1 { font-family:var(--sans); font-weight:500; letter-spacing:-.035em; }
+.welcome-copy { font-weight:300; }
+@media (max-width:600px) {
+ .admin-header { min-height:72px; gap:12px; padding:10px 18px; }
+ .admin-header .brand img { width:clamp(145px,39vw,190px); }
+ .header-right { gap:10px; }
+ .portal-label { max-width:115px; font-size:8px; line-height:1.35; }
+ .back-home, .logout-button { font-size:9px; }
+}
+@media (max-width:390px) {
+ .admin-header { min-height:66px; gap:7px; padding-right:12px; padding-left:12px; }
+ .admin-header .brand img { width:132px; }
+ .header-right { gap:7px; }
+ .portal-label { max-width:82px; font-size:7px; letter-spacing:.04em; }
+ .back-home, .logout-button { font-size:8px; }
+ .header-divider { height:16px; }
+}
