@@ -319,3 +319,61 @@ body { font-size:16px; line-height:1.6; }
 @media (prefers-reduced-motion: reduce) {
     .flash-message { animation: none; opacity: 1; transform: none; transition: none; }
 }
+
+
+/* Operations and history: responsive tables, search and pagination */
+.operation-search-form { display:grid; gap:10px; }
+.operation-search-form > label { color:#46546A; font-size:14px; font-weight:600; }
+.operation-search-form .search-row { align-items:stretch; }
+.operation-search-form .search-row input { flex:1 1 auto; }
+.operation-search-form .secondary-button { flex:0 0 auto; }
+.section-title-row { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:22px; }
+.section-title-row .eyebrow { margin:0 0 6px; }
+.section-title-row h2 { margin:0; color:var(--navy); font-size:20px; font-weight:600; }
+.table-caption { margin:5px 0 0; color:var(--muted); font-size:12px; }
+.page-size-label { flex:0 0 auto; color:var(--muted); font:11px var(--mono); }
+.table-scroll { width:100%; overflow-x:auto; overscroll-behavior-inline:contain; border:1px solid var(--line); border-radius:4px; }
+.admin-table { width:100%; min-width:850px; border-collapse:collapse; text-align:left; }
+.admin-table th { padding:14px 13px; color:#69768A; background:#F7F8FA; border-bottom:1px solid var(--line); font:600 10px var(--mono); letter-spacing:.045em; white-space:nowrap; }
+.admin-table td { padding:14px 13px; color:#45536A; border-bottom:1px solid #EEF0F3; font-size:12px; line-height:1.55; vertical-align:top; }
+.admin-table tbody tr:last-child td { border-bottom:0; }
+.admin-table tbody tr:hover { background:#FCFCFD; }
+.table-reference { color:var(--navy); font:500 11px var(--mono); white-space:nowrap; }
+.table-reference:hover, .table-action:hover { color:var(--gold); }
+.table-action { color:var(--gold); font-size:11px; font-weight:700; white-space:nowrap; }
+.status-label { display:inline-block; padding:5px 8px; color:#6D5528; background:var(--gold-soft); border:1px solid #E9DCC0; border-radius:3px; font:600 10px var(--mono); white-space:nowrap; }
+.pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; margin-top:24px; }
+.pagination a { display:inline-flex; min-width:36px; min-height:36px; align-items:center; justify-content:center; padding:0 10px; color:#657187; background:#fff; border:1px solid var(--line); border-radius:3px; font-size:11px; font-weight:600; }
+.pagination a:hover, .pagination a.active { color:#fff; background:var(--navy); border-color:var(--navy); }
+.pagination a.disabled { pointer-events:none; opacity:.38; }
+.operation-result-card { margin-top:18px; }
+.operation-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.operation-summary > div, .detail-grid > div { display:grid; min-width:0; gap:7px; padding:14px; background:#F7F8FA; border:1px solid #EDF0F3; }
+.operation-summary span, .detail-grid span { color:var(--muted); font-size:11px; }
+.operation-summary strong, .detail-grid strong { color:var(--navy); font-size:13px; overflow-wrap:anywhere; }
+.detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+.detail-grid small { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+.detail-grid p { margin:0; color:var(--ink); font-size:13px; line-height:1.65; overflow-wrap:anywhere; }
+.detail-wide { grid-column:1/-1; }
+.status-form { display:grid; grid-template-columns:1fr 1.5fr; align-items:start; gap:16px; }
+.status-form .form-actions { grid-column:1/-1; margin-top:2px; }
+.status-form .form-actions .primary-button { width:auto; }
+.compact-empty { min-height:150px; }
+.history-comment { min-width:160px; max-width:260px; overflow-wrap:anywhere; }
+@media (max-width:700px) {
+    .operation-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .status-form { grid-template-columns:1fr; }
+    .status-form .form-actions { grid-column:auto; }
+    .operation-search-form .search-row { flex-direction:column; }
+    .operation-search-form .search-row .primary-button, .operation-search-form .search-row .secondary-button { width:100%; }
+}
+@media (max-width:480px) {
+    .section-title-row { align-items:flex-start; }
+    .section-title-row h2 { font-size:17px; }
+    .page-size-label { font-size:9px; }
+    .operation-summary, .detail-grid { grid-template-columns:1fr; }
+    .detail-wide { grid-column:auto; }
+    .admin-table { min-width:760px; }
+    .pagination { gap:5px; }
+    .pagination a { min-width:32px; min-height:34px; padding:0 8px; }
+}

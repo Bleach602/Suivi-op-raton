@@ -1,16 +1,116 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex,nofollow"><title>Manage operations | PITB Administration</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Manage operations | PITB Administration</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
-<body><div class="admin-shell">
-<header class="admin-header"><a class="brand" th:href="@{/admin}"><img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank"></a><div class="header-right"><a class="back-home" th:href="@{/admin}">Workspace</a><span class="header-divider"></span><form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button class="logout-button" type="submit">Sign out</button></form></div></header>
-<main class="admin-main workspace-main"><a class="back-link" th:href="@{/admin}"><svg viewBox="0 0 20 20"><path d="M16 10H4m5 5-5-5 5-5"/></svg> Back to workspace</a>
-<div class="workspace-heading"><p class="eyebrow">OPERATIONS <span>/</span> MANAGEMENT</p><h1>Find an <em>operation.</em></h1><p class="welcome-copy">Search by tracking reference to open an operation record and review its current information.</p></div>
-<div class="prototype-notice"><strong>INTERFACE PREVIEW</strong><span>Search and record management will be connected to the database in the next implementation step.</span></div>
-<section class="form-card search-card"><label for="operation-search">Tracking reference</label><div class="search-row"><input id="operation-search" type="search" placeholder="Enter a reference, e.g. TRN-2027..."><button class="primary-button" type="button" disabled>Search</button></div><div class="empty-state"><span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></span><strong>No operation selected</strong><p>Enter a tracking reference to find an operation.</p></div></section></main>
-<footer class="admin-footer"><span>© 2027 PRESTIGE INTERNATIONAL TRUST BANK</span><span>TRUST BEYOND BORDERS.</span></footer></div></body></html>
+<body>
+<div class="admin-shell">
+    <header class="admin-header">
+        <a class="brand" th:href="@{/admin}"><img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank"></a>
+        <div class="header-right"><a class="back-home" th:href="@{/admin}">Workspace</a><span class="header-divider"></span>
+            <form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button class="logout-button" type="submit">Sign out</button></form>
+        </div>
+    </header>
+
+    <main class="admin-main workspace-main">
+        <div class="flash-message flash-success" role="status" th:if="${flashSuccess != null}" th:text="${flashSuccess}"></div>
+        <div class="flash-message flash-error" role="alert" th:if="${flashError != null}" th:text="${flashError}"></div>
+        <a class="back-link" th:href="@{/admin}">← Back to workspace</a>
+        <div class="workspace-heading">
+            <p class="eyebrow">OPERATIONS <span>/</span> MANAGEMENT</p>
+            <h1>Manage <em>operations.</em></h1>
+            <p class="welcome-copy">Browse the latest records or search for an operation using its exact tracking reference.</p>
+        </div>
+
+        <section class="form-card search-card">
+            <form class="operation-search-form" th:action="@{/admin/operations}" method="get">
+                <label for="operation-search">Tracking reference</label>
+                <div class="search-row">
+                    <input id="operation-search" name="code" type="search" th:value="${codeRecherche}" placeholder="TRN-YYYYMMDDHHMMSS-XXXXXX" autocomplete="off">
+                    <button class="primary-button" type="submit">Search</button>
+                    <a class="secondary-button" th:href="@{/admin/operations}">Clear</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="form-card operation-result-card" th:if="${codeRecherche != null}">
+            <div class="section-title-row"><div><p class="eyebrow">SEARCH RESULT</p><h2>Operation record</h2></div></div>
+            <div class="empty-state compact-empty" th:if="${operation == null}">
+                <strong>No matching operation</strong><p th:text="'No record was found for ' + ${codeRecherche} + '.'">No record found.</p>
+            </div>
+            <div th:if="${operation != null}">
+                <div class="operation-summary">
+                    <div><span>Tracking reference</span><strong class="tracking-reference" th:text="${operation.codeSuivi}"></strong></div>
+                    <div><span>Current status</span><strong class="status-label" th:text="${operation.statut}"></strong></div>
+                    <div><span>Created</span><strong th:text="${#temporals.format(operation.dateCreation, 'dd/MM/yyyy HH:mm')}"></strong></div>
+                    <div><span>Amount</span><strong th:text="${#numbers.formatDecimal(operation.montant, 1, 2)} + ' ' + ${operation.devise}"></strong></div>
+                </div>
+                <div class="detail-grid">
+                    <div><span>Sender</span><strong th:text="${operation.expediteurNom}"></strong><small th:text="${operation.expediteurContact ?: 'No contact provided'}"></small></div>
+                    <div><span>Recipient</span><strong th:text="${operation.destinataireNom}"></strong><small th:text="${operation.destinataireContact ?: 'No contact provided'}"></small></div>
+                    <div class="detail-wide"><span>Description</span><p th:text="${operation.description}"></p></div>
+                </div>
+                <div class="form-divider"></div>
+                <div class="section-title-row"><div><p class="eyebrow">RECORD UPDATE</p><h2>Change operation status</h2></div></div>
+                <form th:action="@{/admin/operations/{code}/status(code=${operation.codeSuivi})}" th:object="${changementStatut}" method="post" class="status-form">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <div class="field-group"><label for="new-status">New status</label>
+                        <select id="new-status" th:field="*{nouveauStatut}" required>
+                            <option value="">Select status</option>
+                            <option th:each="status : ${statuts}" th:value="${status}" th:text="${status}"></option>
+                        </select>
+                        <small class="field-error" th:if="${#fields.hasErrors('nouveauStatut')}" th:errors="*{nouveauStatut}"></small>
+                    </div>
+                    <div class="field-group"><label for="status-comment">Comment (optional)</label><textarea id="status-comment" th:field="*{commentaire}" maxlength="1000" rows="3" placeholder="Add context for this status change"></textarea>
+                        <small class="field-error" th:if="${#fields.hasErrors('commentaire')}" th:errors="*{commentaire}"></small>
+                    </div>
+                    <div class="form-actions"><button class="primary-button" type="submit">Save status change</button></div>
+                </form>
+                <div class="form-divider"></div>
+                <div class="section-title-row"><div><p class="eyebrow">AUDIT TRAIL</p><h2>Status history</h2></div></div>
+                <div class="table-scroll"><table class="admin-table"><thead><tr><th>Previous status</th><th>New status</th><th>Comment</th><th>Date</th><th>Updated by</th></tr></thead>
+                    <tbody><tr th:each="event : ${operation.historique}"><td th:text="${event.ancienStatut ?: '—'}"></td><td th:text="${event.nouveauStatut}"></td><td th:text="${event.commentaire ?: '—'}"></td><td th:text="${#temporals.format(event.dateChangement, 'dd/MM/yyyy HH:mm')}"></td><td th:text="${event.modifiePar}"></td></tr></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <section class="form-card" th:if="${codeRecherche == null}">
+            <div class="section-title-row"><div><p class="eyebrow">RECORDS</p><h2>All operations</h2><p class="table-caption" th:text="${operationsPage.totalElements} + ' operation(s) registered'"></p></div><span class="page-size-label">30 per page</span></div>
+            <div class="table-scroll" th:if="${!operationsPage.empty}">
+                <table class="admin-table"><thead><tr><th>Tracking reference</th><th>Sender</th><th>Recipient</th><th>Amount</th><th>Status</th><th>Created</th><th></th></tr></thead>
+                    <tbody><tr th:each="item : ${operationsPage.content}">
+                        <td><a class="table-reference" th:href="@{/admin/operations(code=${item.codeSuivi})}" th:text="${item.codeSuivi}"></a></td>
+                        <td th:text="${item.expediteurNom}"></td><td th:text="${item.destinataireNom}"></td>
+                        <td th:text="${#numbers.formatDecimal(item.montant, 1, 2)} + ' ' + ${item.devise}"></td>
+                        <td><span class="status-label" th:text="${item.statut}"></span></td>
+                        <td th:text="${#temporals.format(item.dateCreation, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td><a class="table-action" th:href="@{/admin/operations(code=${item.codeSuivi})}">Open</a></td>
+                    </tr></tbody>
+                </table>
+            </div>
+            <div class="empty-state compact-empty" th:if="${operationsPage.empty}"><strong>No operations yet</strong><p>New operation records will appear here once created.</p></div>
+            <nav class="pagination" aria-label="Operations pages" th:if="${operationsPage.totalPages > 1}">
+                <a th:classappend="${operationsPage.first} ? ' disabled'" th:href="@{/admin/operations(page=${currentPage - 1})}" th:attr="aria-disabled=${operationsPage.first}">Previous</a>
+                <a th:each="number : ${#numbers.sequence(0, totalPages - 1)}" th:classappend="${number == currentPage} ? ' active'" th:href="@{/admin/operations(page=${number})}" th:text="${number + 1}"></a>
+                <a th:classappend="${operationsPage.last} ? ' disabled'" th:href="@{/admin/operations(page=${currentPage + 1})}" th:attr="aria-disabled=${operationsPage.last}">Next</a>
+            </nav>
+        </section>
+    </main>
+    <footer class="admin-footer"><span>© 2027 PRESTIGE INTERNATIONAL TRUST BANK</span><span>TRUST BEYOND BORDERS.</span></footer>
+</div>
+<script>
+document.querySelectorAll(".flash-message").forEach((message) => {
+    window.setTimeout(() => {
+        message.classList.add("is-hiding");
+        message.addEventListener("transitionend", () => message.remove(), { once: true });
+        window.setTimeout(() => message.remove(), 700);
+    }, 10000);
+});
+</script>
+</body>
+</html>

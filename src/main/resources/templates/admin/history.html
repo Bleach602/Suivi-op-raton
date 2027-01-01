@@ -1,16 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex,nofollow"><title>Operation history | PITB Administration</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Operation history | PITB Administration</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
-<body><div class="admin-shell">
-<header class="admin-header"><a class="brand" th:href="@{/admin}"><img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank"></a><div class="header-right"><a class="back-home" th:href="@{/admin}">Workspace</a><span class="header-divider"></span><form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button class="logout-button" type="submit">Sign out</button></form></div></header>
-<main class="admin-main workspace-main"><a class="back-link" th:href="@{/admin}"><svg viewBox="0 0 20 20"><path d="M16 10H4m5 5-5-5 5-5"/></svg> Back to workspace</a>
-<div class="workspace-heading"><p class="eyebrow">RECORDS <span>/</span> HISTORY</p><h1>Operation <em>history.</em></h1><p class="welcome-copy">Review the status changes recorded for operations. Historical entries are intended to remain read-only.</p></div>
-<div class="prototype-notice"><strong>INTERFACE PREVIEW</strong><span>Historical events will appear here once operations and status changes are stored.</span></div>
-<section class="form-card"><div class="empty-state history-empty"><span class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2v5.2l3.4 2"/></svg></span><strong>No history available</strong><p>There are no stored operation events to display yet.</p></div></section></main>
-<footer class="admin-footer"><span>© 2027 PRESTIGE INTERNATIONAL TRUST BANK</span><span>TRUST BEYOND BORDERS.</span></footer></div></body></html>
+<body>
+<div class="admin-shell">
+    <header class="admin-header">
+        <a class="brand" th:href="@{/admin}"><img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank"></a>
+        <div class="header-right"><a class="back-home" th:href="@{/admin}">Workspace</a><span class="header-divider"></span>
+            <form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button class="logout-button" type="submit">Sign out</button></form>
+        </div>
+    </header>
+    <main class="admin-main workspace-main">
+        <a class="back-link" th:href="@{/admin}">← Back to workspace</a>
+        <div class="workspace-heading"><p class="eyebrow">RECORDS <span>/</span> HISTORY</p><h1>Operation <em>history.</em></h1>
+            <p class="welcome-copy">A read-only register of status changes recorded across all operations.</p></div>
+        <section class="form-card">
+            <div class="section-title-row"><div><p class="eyebrow">AUDIT TRAIL</p><h2>All status changes</h2><p class="table-caption" th:text="${historiquePage.totalElements} + ' event(s) recorded'"></p></div><span class="page-size-label">30 per page</span></div>
+            <div class="table-scroll" th:if="${!historiquePage.empty}">
+                <table class="admin-table"><thead><tr><th>Tracking reference</th><th>Previous status</th><th>New status</th><th>Comment</th><th>Date</th><th>Updated by</th></tr></thead>
+                    <tbody><tr th:each="event : ${historiquePage.content}">
+                        <td><a class="table-reference" th:href="@{/admin/operations(code=${event.codeSuivi})}" th:text="${event.codeSuivi}"></a></td>
+                        <td th:text="${event.ancienStatut ?: '—'}"></td><td th:text="${event.nouveauStatut}"></td>
+                        <td class="history-comment" th:text="${event.commentaire ?: '—'}"></td>
+                        <td th:text="${#temporals.format(event.dateChangement, 'dd/MM/yyyy HH:mm')}"></td><td th:text="${event.modifiePar}"></td>
+                    </tr></tbody>
+                </table>
+            </div>
+            <div class="empty-state compact-empty" th:if="${historiquePage.empty}"><strong>No history available</strong><p>Status changes will be listed here once recorded.</p></div>
+            <nav class="pagination" aria-label="History pages" th:if="${historiquePage.totalPages > 1}">
+                <a th:classappend="${historiquePage.first} ? ' disabled'" th:href="@{/admin/history(page=${historiquePage.number - 1})}" th:attr="aria-disabled=${historiquePage.first}">Previous</a>
+                <a th:each="number : ${#numbers.sequence(0, historiquePage.totalPages - 1)}" th:classappend="${number == historiquePage.number} ? ' active'" th:href="@{/admin/history(page=${number})}" th:text="${number + 1}"></a>
+                <a th:classappend="${historiquePage.last} ? ' disabled'" th:href="@{/admin/history(page=${historiquePage.number + 1})}" th:attr="aria-disabled=${historiquePage.last}">Next</a>
+            </nav>
+        </section>
+    </main>
+    <footer class="admin-footer"><span>© 2027 PRESTIGE INTERNATIONAL TRUST BANK</span><span>TRUST BEYOND BORDERS.</span></footer>
+</div>
+</body>
+</html>
