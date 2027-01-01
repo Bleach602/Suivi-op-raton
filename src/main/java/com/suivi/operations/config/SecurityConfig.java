@@ -13,7 +13,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/tracking", "/suivi/**", "/css/**", "/js/**", "/images/**",
+                        .requestMatchers("/", "/tracking", "/suivi/**", "/css/**", "/static/css/js/**", "/images/**",
                                 "/favicon.ico", "/error").permitAll()
                         .requestMatchers("/admin/**").authenticated()
                         .anyRequest().permitAll()
