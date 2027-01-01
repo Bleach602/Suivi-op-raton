@@ -56,7 +56,14 @@
             <span th:text="${creationError}">The operation could not be created.</span>
         </div>
 
+        <div class="form-guide" th:if="${operationCreee == null}" aria-label="Creation steps">
+            <div class="form-guide-item"><span class="form-guide-number">01</span><span><strong>People involved</strong><small>Who sends and receives?</small></span></div>
+            <div class="form-guide-item"><span class="form-guide-number">02</span><span><strong>Transfer information</strong><small>Bank details and amount</small></span></div>
+            <div class="form-guide-item"><span class="form-guide-number">03</span><span><strong>Review and save</strong><small>Reference created automatically</small></span></div>
+        </div>
+
         <section class="form-card" th:if="${operationCreee == null}">
+            <div class="form-intro"><strong>Before you begin:</strong> complete the required fields marked with <b>*</b>. Optional information can be left blank. The system will create the tracking reference and QR code for you after saving.</div>
             <form th:action="@{/admin/operations/new}" th:object="${operationForm}" method="post">
                 <div class="form-section-heading">
                     <span>01</span>
@@ -65,23 +72,27 @@
 
                 <div class="form-grid">
                     <div class="field-group">
-                        <label for="sender-name">Sender / ordering party <b>*</b></label>
-                        <input id="sender-name" type="text" th:field="*{expediteurNom}" maxlength="150" autocomplete="off" required>
+                        <label for="sender-name">Sender's full name <b>*</b></label>
+                        <input id="sender-name" type="text" th:field="*{expediteurNom}" maxlength="150" placeholder="Example: John Michael Smith" autocomplete="name" required>
+                        <small class="field-hint">Enter the full name of the person or organisation initiating the operation.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('expediteurNom')}" th:errors="*{expediteurNom}"></small>
                     </div>
                     <div class="field-group">
-                        <label for="sender-contact">Sender contact</label>
-                        <input id="sender-contact" type="text" th:field="*{expediteurContact}" maxlength="100" placeholder="Phone or email" autocomplete="off">
+                        <label for="sender-contact">Sender's phone or email <span class="field-optional">Optional</span></label>
+                        <input id="sender-contact" type="text" th:field="*{expediteurContact}" maxlength="100" placeholder="e.g. +1 555 010 1234 or name@email.com" autocomplete="off">
+                        <small class="field-hint">A contact detail to help identify or reach the sender.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('expediteurContact')}" th:errors="*{expediteurContact}"></small>
                     </div>
                     <div class="field-group">
-                        <label for="beneficiary-name">Recipient / beneficiary <b>*</b></label>
-                        <input id="beneficiary-name" type="text" th:field="*{destinataireNom}" maxlength="150" autocomplete="off" required>
+                        <label for="beneficiary-name">Recipient's full name <b>*</b></label>
+                        <input id="beneficiary-name" type="text" th:field="*{destinataireNom}" maxlength="150" placeholder="Example: Sarah Williams" autocomplete="off" required>
+                        <small class="field-hint">Enter the full name of the person or organisation receiving the funds.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('destinataireNom')}" th:errors="*{destinataireNom}"></small>
                     </div>
                     <div class="field-group">
-                        <label for="beneficiary-contact">Recipient contact</label>
-                        <input id="beneficiary-contact" type="text" th:field="*{destinataireContact}" maxlength="100" placeholder="Phone or email" autocomplete="off">
+                        <label for="beneficiary-contact">Recipient's phone or email <span class="field-optional">Optional</span></label>
+                        <input id="beneficiary-contact" type="text" th:field="*{destinataireContact}" maxlength="100" placeholder="Phone number or email address" autocomplete="off">
+                        <small class="field-hint">A contact detail for the recipient, if available.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('destinataireContact')}" th:errors="*{destinataireContact}"></small>
                     </div>
                 </div>
@@ -89,33 +100,35 @@
                 <div class="form-divider"></div>
                 <div class="form-section-heading">
                     <span>02</span>
-                    <div><h2>Beneficiary bank details</h2><p>Optional destination account information shown on the public transfer details.</p></div>
+                    <div><h2>Recipient's bank details</h2><p>Enter the destination bank information when it is available. Every field in this section is optional.</p></div>
                 </div>
                 <div class="form-grid">
-                    <div class="field-group"><label for="beneficiary-bank">Beneficiary bank</label><input id="beneficiary-bank" type="text" th:field="*{banqueBeneficiaire}" maxlength="150" autocomplete="off"></div>
-                    <div class="field-group"><label for="beneficiary-iban">IBAN</label><input id="beneficiary-iban" type="text" th:field="*{ibanBeneficiaire}" maxlength="34" autocomplete="off" spellcheck="false"></div>
-                    <div class="field-group"><label for="beneficiary-bic">BIC / SWIFT</label><input id="beneficiary-bic" type="text" th:field="*{bicBeneficiaire}" maxlength="11" autocomplete="off" spellcheck="false"></div>
-                    <div class="field-group"><label for="beneficiary-account">Account number</label><input id="beneficiary-account" type="text" th:field="*{numeroCompteBeneficiaire}" maxlength="40" autocomplete="off" spellcheck="false"></div>
+                    <div class="field-group"><label for="beneficiary-bank">Bank name <span class="field-optional">Optional</span></label><input id="beneficiary-bank" type="text" th:field="*{banqueBeneficiaire}" maxlength="150" placeholder="Example: Example International Bank" autocomplete="off"><small class="field-hint">The name of the recipient's bank.</small></div>
+                    <div class="field-group"><label for="beneficiary-iban">IBAN <span class="field-optional">Optional</span></label><input id="beneficiary-iban" type="text" th:field="*{ibanBeneficiaire}" maxlength="34" placeholder="Enter the international account number" autocomplete="off" spellcheck="false"><small class="field-hint">International Bank Account Number, if provided.</small></div>
+                    <div class="field-group"><label for="beneficiary-bic">BIC / SWIFT code <span class="field-optional">Optional</span></label><input id="beneficiary-bic" type="text" th:field="*{bicBeneficiaire}" maxlength="11" placeholder="8 or 11 characters" autocomplete="off" spellcheck="false"><small class="field-hint">The bank's identification code.</small></div>
+                    <div class="field-group"><label for="beneficiary-account">Account number <span class="field-optional">Optional</span></label><input id="beneficiary-account" type="text" th:field="*{numeroCompteBeneficiaire}" maxlength="40" placeholder="Recipient's bank account number" autocomplete="off" spellcheck="false"><small class="field-hint">Use this when an account number is provided instead of an IBAN.</small></div>
                 </div>
                 <div class="form-divider"></div>
                 <div class="form-section-heading">
                     <span>03</span>
-                    <div><h2>Operation details</h2><p>Describe the operation and specify its declared amount and currency.</p></div>
+                    <div><h2>Operation amount and purpose</h2><p>Describe why the operation is being recorded, then enter the amount and select its currency.</p></div>
                 </div>
 
                 <div class="form-grid">
                     <div class="field-group field-full">
-                        <label for="description">Description / purpose <b>*</b></label>
-                        <textarea id="description" th:field="*{description}" rows="3" maxlength="1000" placeholder="Describe the operation in clear terms" required></textarea>
+                        <label for="description">Reason for the operation <b>*</b></label>
+                        <textarea id="description" th:field="*{description}" rows="3" maxlength="1000" placeholder="Briefly explain the purpose of this operation..." required></textarea>
+                        <small class="field-hint">Write a short, clear explanation that will help identify this operation later.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></small>
                     </div>
                     <div class="field-group">
-                        <label for="amount">Declared amount <b>*</b></label>
-                        <input id="amount" type="number" th:field="*{montant}" min="0.01" step="0.01" placeholder="0.00" required>
+                        <label for="amount">Amount <b>*</b></label>
+                        <input id="amount" type="number" th:field="*{montant}" min="0.01" step="0.01" placeholder="e.g. 2500.00" inputmode="decimal" required>
+                        <small class="field-hint">Enter the amount using numbers only. Do not include a currency symbol.</small>
                         <small class="field-error" th:if="${#fields.hasErrors('montant')}" th:errors="*{montant}"></small>
                     </div>
                     <div class="field-group">
-                        <label for="currency">Currency <b>*</b></label>
+                        <label for="currency">Currency of the amount <b>*</b></label>
                         <select id="currency" th:field="*{devise}" required>
                             <option value="">Select a currency</option>
                             <option value="USD">USD</option>
@@ -130,23 +143,23 @@
                 <div class="form-divider"></div>
                 <div class="form-section-heading">
                     <span>04</span>
-                    <div><h2>System-generated information</h2><p>These values are assigned automatically after successful creation.</p></div>
+                    <div><h2>What happens after saving?</h2><p>You do not need to fill in this section. The system prepares these details automatically.</p></div>
                 </div>
                 <div class="generated-grid">
-                    <div><span>Tracking reference</span><strong>TRN-YYYYMMDDHHMMSS-XXXXXX</strong></div>
-                    <div><span>Creation date &amp; time</span><strong>Server timestamp</strong></div>
-                    <div><span>Initial status</span><strong class="status-draft">Created</strong></div>
-                    <div><span>Verification QR</span><strong>Generated after save</strong></div>
+                    <div><span>Tracking reference</span><strong>Created automatically</strong></div>
+                    <div><span>Date and time</span><strong>Added automatically</strong></div>
+                    <div><span>Initial status</span><strong class="status-draft">Created automatically</strong></div>
+                    <div><span>Tracking QR code</span><strong>Generated automatically</strong></div>
                 </div>
 
                 <div class="form-actions">
                     <a class="secondary-button" th:href="@{/admin}">Cancel</a>
                     <button class="primary-button" type="submit">
-                        Save operation
+                        Create operation
                         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
                     </button>
                 </div>
-                <p class="form-help">The tracking reference is generated in the format TRN-20261231170548-870874 and can then be entered by a visitor on the public tracking page.</p>
+                <p class="form-help">After creation, you will receive a unique tracking reference and QR code. Keep the reference safe so the operation can be found later.</p>
             </form>
         </section>
 
