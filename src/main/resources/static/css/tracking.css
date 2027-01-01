@@ -188,10 +188,10 @@ body.modal-open { overflow: hidden; }
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
+400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
 
 /* PITB typography and compact, consistently visible navigation */
-:root { --sans: "Roboto", "Helvetica Neue", Arial, sans-serif; --mono: "Roboto Mono", "SFMono-Regular", Consolas, monospace; }
+:root { --sans: "Helvetica Neue", "Helvetica Neue", Arial, sans-serif; --mono: Consolas, "SFMono-Regular", Consolas, monospace; }
 body { font-family: var(--sans); }
 .site-header { position: sticky; top: 0; z-index: 8; min-height: 88px; background: rgba(251,250,247,.97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .brand-logo { width: clamp(190px,25vw,310px); }
@@ -215,3 +215,11 @@ body { font-family: var(--sans); }
  .language-label { gap:3px; }
  .support-label { max-width:62px; }
 }
+
+/* PITB typography test: Helvetica Neue system stack */
+:root { --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: Consolas, Monaco, "Courier New", Courier, monospace; }
+body { font: 16px/24px normal "Helvetica Neue", Helvetica, Arial, sans-serif; }
+h1, h2, h3, .intro h1, .card-heading h2, .login-modal h2 { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+.intro h1 { font-weight:700; }
+.intro-text, .card-heading-copy > p:last-child, .modal-description { font-weight:400; }
+input, input::placeholder, .tracking-input, .reference-input { font-family:Consolas,Monaco,"Courier New",Courier,monospace; }

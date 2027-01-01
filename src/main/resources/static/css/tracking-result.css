@@ -245,12 +245,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid rgba(181,138,50,.45);
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+400;500;600;700&display=swap');
 
 /* Shared PITB typography and responsive account header */
-body { font-family:"Roboto","Helvetica Neue",Arial,sans-serif; }
+body { font-family:"Helvetica Neue","Helvetica Neue",Arial,sans-serif; }
 .site-header { position:sticky; top:0; z-index:8; background:rgba(255,255,255,.97); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
-.page-heading h1, .transaction-topline h2, .financial-summary-heading h2 { font-family:"Roboto","Helvetica Neue",Arial,sans-serif; }
+.page-heading h1, .transaction-topline h2, .financial-summary-heading h2 { font-family:"Helvetica Neue","Helvetica Neue",Arial,sans-serif; }
 @media (max-width:600px) {
  .site-header { width:calc(100% - 32px); min-height:76px; gap:12px; padding:10px 0; }
  .brand img { width:clamp(145px,39vw,190px); }
@@ -267,3 +267,9 @@ body { font-family:"Roboto","Helvetica Neue",Arial,sans-serif; }
  .customer-identity strong { max-width:112px; font-size:8px; }
  .customer-identity span, .logout-link { font-size:8px; }
 }
+
+/* PITB typography test: Helvetica Neue system stack */
+body { font:16px/24px normal "Helvetica Neue",Helvetica,Arial,sans-serif; }
+h1, h2, h3, .page-heading h1, .transaction-topline h2, .financial-summary-heading h2 { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+.page-heading h1 { font-weight:700; }
+code, .tracking-reference, .reference-value, .mono, .transaction-reference { font-family:Consolas,Monaco,"Courier New",Courier,monospace; }

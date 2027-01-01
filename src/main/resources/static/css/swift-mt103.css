@@ -124,11 +124,16 @@ body {
 }
 
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap');
+400;500;600;700&display=swap');
 
 /* PITB shared interface typography */
-.notice, .paper-header, .paper-footer, .download-button, .back-link { font-family:"Roboto",Arial,sans-serif; }
+.notice, .paper-header, .paper-footer, .download-button, .back-link { font-family:"Helvetica Neue",Arial,sans-serif; }
 @media (max-width:390px) {
  .notice { padding:11px 10px; font-size:10px; }
  .paper-header { overflow-wrap:anywhere; font-size:11px; }
+}
+
+/* PITB interface typography test: Helvetica Neue; specimen payload remains monospace */
+.notice, .paper-header, .paper-footer, .download-button, .back-link {
+ font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
