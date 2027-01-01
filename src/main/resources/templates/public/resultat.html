@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10294F">
-    <meta name="description" content="Illustrative transfer details page for Prestige International Trust Bank.">
-    <title>Transfer Details | Prestige International Trust Bank</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="description" content="Maquette statique de présentation du suivi d'un virement — données non vérifiées.">
+    <title>Détails du virement | Prestige International Trust Bank</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/tracking-result.css}">
 </head>
 <body>
 <div class="result-page">
     <div class="demo-banner" role="note">
-        <span class="demo-banner-mark">DEMO</span>
+        <strong>MAQUETTE DE PRÉSENTATION</strong>
         <span>STATIC PRESENTATION MOCKUP — THE TRANSACTION DETAILS BELOW ARE NOT VERIFIED OR CONNECTED TO A BANKING SYSTEM.</span>
     </div>
 
     <header class="site-header">
-        <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank — tracking home">
+        <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank — retour au suivi">
             <img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank">
         </a>
         <div class="header-account">
@@ -26,206 +30,120 @@
                 <span>26955001102</span>
             </div>
             <span class="header-divider" aria-hidden="true"></span>
-            <a class="logout-link" th:href="@{/tracking}">Logout</a>
+            <a class="logout-link" th:href="@{/tracking}" aria-label="Quitter les détails et revenir au suivi">Déconnexion</a>
         </div>
     </header>
 
     <main class="main-content">
-        <div class="page-heading">
-            <div>
-                <p class="eyebrow">PRIVATE CLIENT SERVICES</p>
-                <h1>Transfer <span>Details</span></h1>
-                <p class="heading-reference"><span th:text="${trackingCode}">TRN-20261231170548-870874</span></p>
-            </div>
-            <span class="page-tag">TRANSACTION OVERVIEW</span>
-        </div>
-
-        <section class="transaction-card" aria-labelledby="transaction-title">
-            <div class="transaction-topline">
-                <div>
-                    <p class="section-kicker">TRANSACTION NUMBER</p>
-                    <h2 id="transaction-title">#<span th:text="${trackingCode}">TRN-20261231170548-870874</span></h2>
-                </div>
-                <span class="status-badge status-complete"><i aria-hidden="true"></i> Completed / Approved</span>
-            </div>
-            <div class="transaction-main">
-                <div class="amount-block">
-                    <span class="field-label">TRANSFER AMOUNT</span>
-                    <strong>37,500,000.00 <small>$</small></strong>
-                    <span class="amount-caption">International transfer</span>
-                </div>
-                <div class="transaction-facts">
-                    <div class="fact">
-                        <span class="field-label">DATE</span>
-                        <strong>31/12/2026 12:05</strong>
-                    </div>
-                    <div class="fact">
-                        <span class="field-label">DESCRIPTION</span>
-                        <strong>QR KEY en attente pour la confirmation de votre virement</strong>
-                    </div>
-                    <div class="fact">
-                        <span class="field-label">ESTIMATED TIME</span>
-                        <strong>1 Day 22 Hours 15 Minutes 41 Seconds</strong>
-                    </div>
-                </div>
-            </div>
-            <div class="transaction-bottom">
-                <span><i class="secure-dot" aria-hidden="true"></i> Transfer Status</span>
-                <strong>Completed / Approved</strong>
+        <section class="page-intro" aria-labelledby="page-title">
+            <p class="eyebrow">SUIVI DE VIREMENT</p>
+            <h1 id="page-title">Détails du virement</h1>
+            <div class="reference-row">
+                <span class="reference-label">RÉFÉRENCE</span>
+                <code id="tracking-reference" th:text="${trackingCode}">TRN-20261231170548-870874</code>
+                <button class="copy-button" type="button" data-copy-reference aria-label="Copier la référence du virement">Copier</button>
+                <span class="copy-feedback" role="status" aria-live="polite"></span>
             </div>
         </section>
 
-        <div class="bank-section-heading">
-            <div>
-                <p class="section-kicker">BANKING PARTIES</p>
-                <h2>Transfer information</h2>
-            </div>
-            <span class="section-index">01 — 03</span>
-        </div>
+        <article class="transaction-card" aria-label="Détails du virement">
+            <section class="amount-section" aria-labelledby="amount-title">
+                <span class="status-badge status-pending"><i aria-hidden="true"></i>En attente de confirmation</span>
+                <p class="field-label" id="amount-title">MONTANT DU VIREMENT</p>
+                <strong class="amount-value">37 500 000,00 <span>USD</span></strong>
+                <p class="amount-caption">Virement international</p>
+            </section>
 
-        <div class="bank-grid">
-            <section class="bank-card" aria-labelledby="issuer-title">
-                <div class="bank-card-heading">
-                    <span class="bank-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18M2 9h20"/></svg>
-                    </span>
-                    <div><p class="section-kicker">SENDING PARTY</p><h3 id="issuer-title">Issuer Informations</h3></div>
+            <section class="detail-section" aria-labelledby="parties-title">
+                <div class="section-heading">
+                    <p class="section-kicker">INFORMATIONS DU VIREMENT</p>
+                    <h2 id="parties-title">Parties et dates</h2>
                 </div>
                 <dl class="details-list">
-                    <div><dt>Issuer Name</dt><dd>Ronald Steven Lauder</dd></div>
-                    <div><dt>Bank</dt><dd>Overseas Investment Growth Bank.</dd></div>
-                    <div><dt>Routing Number</dt><dd>111901564</dd></div>
-                    <div><dt>BIC/SWIFT</dt><dd>UOVBUS33XXX</dd></div>
-                    <div><dt>Account Number</dt><dd>5362314501</dd></div>
+                    <div><dt>Donneur d'ordre</dt><dd>Lauder Ronald Steven</dd></div>
+                    <div><dt>Bénéficiaire</dt><dd>PALESSONGA MAXIME</dd></div>
+                    <div><dt>Date d'émission</dt><dd class="numeric">31/12/2026 à 12:05</dd></div>
+                    <div class="arrival-row"><dt>Arrivée estimée</dt><dd class="numeric">02/01/2027 à 10:20</dd></div>
                 </dl>
             </section>
 
-            <section class="bank-card" aria-labelledby="intermediary-title">
-                <div class="bank-card-heading">
-                    <span class="bank-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18M2 9h20"/></svg>
+            <details class="bank-details detail-section">
+                <summary>
+                    <span>
+                        <span class="section-kicker">COORDONNÉES BANCAIRES</span>
+                        <span class="summary-title">Détails bancaires</span>
                     </span>
-                    <div><p class="section-kicker">ROUTING INSTITUTION</p><h3 id="intermediary-title">Intermediary bank information</h3></div>
-                </div>
-                <dl class="details-list">
-                    <div><dt>Bank</dt><dd>UNITED OVERSEAS BANK LTD.</dd></div>
-                    <div><dt>BIC/SWIFT</dt><dd>SNBFUS3FXXX</dd></div>
-                    <div><dt>Address</dt><dd>UOB BUILDING, NY, US</dd></div>
+                    <span class="disclosure-indicator" aria-hidden="true"></span>
+                </summary>
+                <dl class="details-list bank-list">
+                    <div><dt>Banque bénéficiaire</dt><dd>LCB BANK</dd></div>
+                    <div>
+                        <dt>IBAN</dt>
+                        <dd class="sensitive-value"><span data-masked="CG39 •••• •••• 281" data-full="CG3930012001262695500110281">CG39 •••• •••• 281</span><button type="button" class="reveal-button" data-reveal aria-label="Afficher l'IBAN" aria-expanded="false">Afficher</button></dd>
+                    </div>
+                    <div>
+                        <dt>BIC</dt>
+                        <dd class="sensitive-value"><span data-masked="CRAG••••XXX" data-full="CRAGCGCGXXX">CRAG••••XXX</span><button type="button" class="reveal-button" data-reveal aria-label="Afficher le BIC" aria-expanded="false">Afficher</button></dd>
+                    </div>
+                    <div>
+                        <dt>Numéro de compte</dt>
+                        <dd class="sensitive-value"><span data-masked="2695••••102" data-full="26955001102">2695••••102</span><button type="button" class="reveal-button" data-reveal aria-label="Afficher le numéro de compte" aria-expanded="false">Afficher</button></dd>
+                    </div>
                 </dl>
-            </section>
+            </details>
 
-            <section class="bank-card beneficiary-card" aria-labelledby="beneficiary-title">
-                <div class="bank-card-heading">
-                    <span class="bank-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.6-3.5 3-5.3 7-5.3s6.4 1.8 7 5.3"/></svg>
-                    </span>
-                    <div><p class="section-kicker">RECEIVING PARTY</p><h3 id="beneficiary-title">Beneficiary Informations</h3></div>
-                </div>
-                <dl class="details-list">
-                    <div><dt>Beneficiary Name</dt><dd>PALESSONGA MAXIME</dd></div>
-                    <div><dt>Bank</dt><dd>LCB BANK</dd></div>
-                    <div><dt>IBAN</dt><dd class="long-value">CG3930012001262695500110281</dd></div>
-                    <div><dt>BIC</dt><dd>CRAGCGCGXXX</dd></div>
-                    <div><dt>Account Number</dt><dd>26955001102</dd></div>
-                </dl>
-            </section>
-        </div>
-
-        <section class="documents-card" aria-labelledby="documents-title">
-            <div class="documents-copy">
-                <p class="section-kicker">TRANSACTION DOCUMENTS</p>
-                <h2 id="documents-title">Download your documents</h2>
-                <p>Download a clearly labelled demonstration receipt, or open the non-official SWIFT layout specimen before downloading its PDF.</p>
-            </div>
-            <div class="document-actions">
-                <a class="document-button" th:href="@{/tracking/result/documents/receipt}">
+            <section class="actions-section" aria-label="Actions">
+                <a class="primary-action" th:href="@{/tracking/result/documents/receipt}">
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3 14.5v3h14v-3"/></svg>
-                    <span>Download Receipt</span>
-                    <small>Demo PDF</small>
+                    Télécharger le reçu PDF
                 </a>
-                <a class="document-button document-button-light" th:href="@{/tracking/result/swift}">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3 14.5v3h14v-3"/></svg>
-                    <span>Download Swift MT103</span>
-                    <small>Preview first</small>
-                </a>
-            </div>
-        </section>
-
-        <section class="tracking-card" aria-labelledby="live-tracking-title">
-            <div class="tracking-card-heading">
-                <div>
-                    <p class="section-kicker">TRANSFER MONITORING</p>
-                    <h2 id="live-tracking-title">Live Tracking Status</h2>
-                </div>
-                <span class="status-badge status-complete"><i aria-hidden="true"></i> Completed / Approved</span>
-            </div>
-            <div class="tracking-reference-row">
-                <div><span class="field-label">MTCN</span><strong><span th:text="${trackingCode}">TRN-20261231170548-870874</span></strong></div>
-                <div class="elapsed-time"><span class="field-label">TIME ELAPSED SINCE INITIATION</span><strong>1 Day 22 Hours 15 Minutes 41 Seconds</strong></div>
-            </div>
-            <div class="progress-summary">
-                <div class="progress-label"><span>Overall Progress</span><strong>100%</strong></div>
-                <div class="progress-track" role="img" aria-label="Illustrative progress: 100 percent complete"><span></span></div>
-            </div>
-        </section>
-
-        <section class="audit-card" aria-labelledby="audit-title">
-            <div class="audit-heading">
-                <div><p class="section-kicker">TRANSACTION RECORD</p><h2 id="audit-title">Audit Trail Timeline</h2></div>
-                <span class="audit-count">3 EVENTS</span>
-            </div>
-            <ol class="audit-timeline">
-                <li class="audit-event">
-                    <span class="audit-marker" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                    <div class="audit-event-content">
-                        <div class="audit-event-title"><h3>Transfer Initiated</h3><time datetime="2026-12-31T12:05">31/12/2026 12:05</time></div>
-                        <p>The financial order was submitted and provisioned from source balance.</p>
-                    </div>
-                </li>
-                <li class="audit-event">
-                    <span class="audit-marker" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                    <div class="audit-event-content">
-                        <div class="audit-event-title"><h3>Compliance &amp; Anti-Money Laundering Review</h3></div>
-                        <p>Routing audit conducted by our internal international risk management department.</p>
-                        <span class="event-time-note">Time not specified in the supplied example</span>
-                    </div>
-                </li>
-                <li class="audit-event">
-                    <span class="audit-marker audit-marker-current" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                    <div class="audit-event-content">
-                        <div class="audit-event-title"><h3>Funds Dispatched onto SWIFT Network</h3></div>
-                        <p>The transfer is authorized. Conversion cleared and sent to the receiving foreign institution.</p>
-                        <span class="event-time-note">Time not specified in the supplied example</span>
-                    </div>
-                </li>
-            </ol>
-        </section>
-
-        <section class="financial-summary" aria-labelledby="financial-summary-title">
-            <div class="financial-summary-heading">
-                <p class="section-kicker">FINAL TRANSFER SUMMARY</p>
-                <h2 id="financial-summary-title">Payment overview</h2>
-            </div>
-            <dl class="financial-grid">
-                <div><dt>Ordering Customer</dt><dd>Lauder Ronald Steven</dd></div>
-                <div><dt>Beneficiary Target</dt><dd>PALESSONGA MAXIME</dd></div>
-                <div><dt>Amount Debited</dt><dd>37 500 000,00 USD</dd></div>
-                <div class="amount-received"><dt>Amount to Receive</dt><dd>+ 37 500 000,00 USD</dd></div>
-            </dl>
-        </section>
-
-        <div class="bottom-actions">
-            <a class="back-action" th:href="@{/tracking}">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
-                Back to tracking
-            </a>
-        </div>
+                <a class="support-link" href="mailto:support@pitb.example">Contacter le support</a>
+                <p class="document-note">Document de démonstration — ne constitue pas une preuve de transfert ou de paiement.</p>
+            </section>
+        </article>
     </main>
 
     <footer class="site-footer">
-        <span>© 2027 Prestige International Trust Bank</span>
-        <span class="footer-slogan">TRUST BEYOND BORDERS.</span>
+        <p class="copyright">© 2027 Prestige International Trust Bank</p>
+        <nav class="footer-links" aria-label="Liens d'information">
+            <a href="#legal-notice">Mentions légales</a>
+            <a href="#privacy-notice">Confidentialité</a>
+            <a href="#security-notice">Sécurité</a>
+            <a href="mailto:support@pitb.example">Contact</a>
+        </nav>
+        <p class="legal-note" id="legal-notice">Maquette de présentation non connectée à un système bancaire. Aucun agrément ni numéro d'autorisation bancaire n'est revendiqué.</p>
+        <span class="sr-only" id="privacy-notice">Les données affichées sont fictives et fournies à titre illustratif.</span>
+        <span class="sr-only" id="security-notice">Ne partagez pas vos informations bancaires confidentielles.</span>
     </footer>
 </div>
+<script>
+(() => {
+    "use strict";
+    const reference = document.getElementById("tracking-reference");
+    const copyButton = document.querySelector("[data-copy-reference]");
+    const feedback = document.querySelector(".copy-feedback");
+
+    copyButton?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(reference.textContent.trim());
+            feedback.textContent = "Référence copiée";
+        } catch (error) {
+            feedback.textContent = "Copie indisponible";
+        }
+    });
+
+    document.querySelectorAll("[data-reveal]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const value = button.previousElementSibling;
+            const isVisible = button.getAttribute("aria-expanded") === "true";
+            value.textContent = isVisible ? value.dataset.masked : value.dataset.full;
+            button.setAttribute("aria-expanded", String(!isVisible));
+            button.setAttribute("aria-label", (isVisible ? "Afficher " : "Masquer ")
+                + button.closest("dd").previousElementSibling.textContent.toLowerCase());
+            button.textContent = isVisible ? "Afficher" : "Masquer";
+        });
+    });
+})();
+</script>
 </body>
 </html>
