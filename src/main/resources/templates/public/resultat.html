@@ -4,155 +4,221 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10294F">
-    <meta name="description" content="View an example of an operation tracking result with Prestige International Trust Bank.">
-    <title>Transfer status | Prestige International Trust Bank</title>
+    <meta name="description" content="Illustrative transfer details page for Prestige International Trust Bank.">
+    <title>Transfer Details | Prestige International Trust Bank</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
     <link rel="stylesheet" th:href="@{/css/tracking-result.css}">
 </head>
 <body>
 <div class="result-page">
+    <div class="demo-banner" role="note">
+        <span class="demo-banner-mark">DEMO</span>
+        <span>STATIC PRESENTATION MOCKUP — THE TRANSACTION DETAILS BELOW ARE NOT VERIFIED OR CONNECTED TO A BANKING SYSTEM.</span>
+    </div>
+
     <header class="site-header">
         <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank — tracking home">
             <img src="/img/pitb-logo.svg" th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank">
         </a>
-        <a class="back-link" th:href="@{/tracking}">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
-            <span>New tracking search</span>
-        </a>
+        <div class="header-account">
+            <div class="customer-identity">
+                <strong>PALESSONGA MAXIME</strong>
+                <span>26955001102</span>
+            </div>
+            <span class="header-divider" aria-hidden="true"></span>
+            <a class="logout-link" th:href="@{/tracking}">Logout</a>
+        </div>
     </header>
 
     <main class="main-content">
-        <div class="page-intro">
-            <p class="eyebrow">INTERNATIONAL TRANSFER TRACKING</p>
-            <h1>Operation <span>overview</span></h1>
-            <p class="intro-copy">The latest information recorded for your tracking reference.</p>
-        </div>
-
-        <div class="demo-notice" role="note">
-            <span class="demo-dot" aria-hidden="true"></span>
-            Demonstration view · Sample information
-        </div>
-
-        <section class="reference-panel" aria-label="Tracking reference">
-            <div class="reference-copy">
-                <span class="field-label">TRACKING REFERENCE</span>
-                <strong class="reference-code">PITB-2027-000101</strong>
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">PRIVATE CLIENT SERVICES</p>
+                <h1>Transfer <span>Details</span></h1>
+                <p class="heading-reference">TRN-20261231170548-870874</p>
             </div>
-            <div class="status-block">
-                <span class="field-label">CURRENT STATUS</span>
-                <span class="status-badge status-progress">In transit</span>
+            <span class="page-tag">TRANSACTION OVERVIEW</span>
+        </div>
+
+        <section class="transaction-card" aria-labelledby="transaction-title">
+            <div class="transaction-topline">
+                <div>
+                    <p class="section-kicker">TRANSACTION NUMBER</p>
+                    <h2 id="transaction-title">#TRN-20261231170548-870874</h2>
+                </div>
+                <span class="status-badge status-complete"><i aria-hidden="true"></i> Completed / Approved</span>
+            </div>
+            <div class="transaction-main">
+                <div class="amount-block">
+                    <span class="field-label">TRANSFER AMOUNT</span>
+                    <strong>37,500,000.00 <small>$</small></strong>
+                    <span class="amount-caption">International transfer</span>
+                </div>
+                <div class="transaction-facts">
+                    <div class="fact">
+                        <span class="field-label">DATE</span>
+                        <strong>31/12/2026 12:05</strong>
+                    </div>
+                    <div class="fact">
+                        <span class="field-label">DESCRIPTION</span>
+                        <strong>QR KEY en attente pour la confirmation de votre virement</strong>
+                    </div>
+                    <div class="fact">
+                        <span class="field-label">ESTIMATED TIME</span>
+                        <strong>1 Day 22 Hours 15 Minutes 41 Seconds</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="transaction-bottom">
+                <span><i class="secure-dot" aria-hidden="true"></i> Transfer Status</span>
+                <strong>Completed / Approved</strong>
             </div>
         </section>
 
-        <section class="progress-card" aria-labelledby="progress-title">
-            <div class="section-heading">
-                <div>
-                    <p class="section-kicker">TRANSFER PROGRESS</p>
-                    <h2 id="progress-title">Where things stand</h2>
-                </div>
-                <span class="live-indicator"><i aria-hidden="true"></i> Latest recorded status</span>
+        <div class="bank-section-heading">
+            <div>
+                <p class="section-kicker">BANKING PARTIES</p>
+                <h2>Transfer information</h2>
             </div>
+            <span class="section-index">01 — 03</span>
+        </div>
 
-            <div class="progress-track">
-                <div class="progress-line"><span style="width: 78%"></span></div>
-                <div class="progress-stages">
-                    <div class="progress-stage is-done">
-                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                        <span>Created</span>
-                    </div>
-                    <div class="progress-stage is-done">
-                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                        <span>Processing</span>
-                    </div>
-                    <div class="progress-stage is-current">
-                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                        <span>In transit</span>
-                    </div>
-                    <div class="progress-stage">
-                        <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                        <span>Completed</span>
-                    </div>
+        <div class="bank-grid">
+            <section class="bank-card" aria-labelledby="issuer-title">
+                <div class="bank-card-heading">
+                    <span class="bank-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18M2 9h20"/></svg>
+                    </span>
+                    <div><p class="section-kicker">SENDING PARTY</p><h3 id="issuer-title">Issuer Informations</h3></div>
                 </div>
+                <dl class="details-list">
+                    <div><dt>Issuer Name</dt><dd>Ronald Steven Lauder</dd></div>
+                    <div><dt>Bank</dt><dd>Overseas Investment Growth Bank.</dd></div>
+                    <div><dt>Routing Number</dt><dd>111901564</dd></div>
+                    <div><dt>BIC/SWIFT</dt><dd>UOVBUS33XXX</dd></div>
+                    <div><dt>Account Number</dt><dd>5362314501</dd></div>
+                </dl>
+            </section>
+
+            <section class="bank-card" aria-labelledby="intermediary-title">
+                <div class="bank-card-heading">
+                    <span class="bank-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18M2 9h20"/></svg>
+                    </span>
+                    <div><p class="section-kicker">ROUTING INSTITUTION</p><h3 id="intermediary-title">Intermediary bank information</h3></div>
+                </div>
+                <dl class="details-list">
+                    <div><dt>Bank</dt><dd>UNITED OVERSEAS BANK LTD.</dd></div>
+                    <div><dt>BIC/SWIFT</dt><dd>SNBFUS3FXXX</dd></div>
+                    <div><dt>Address</dt><dd>UOB BUILDING, NY, US</dd></div>
+                </dl>
+            </section>
+
+            <section class="bank-card beneficiary-card" aria-labelledby="beneficiary-title">
+                <div class="bank-card-heading">
+                    <span class="bank-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.6-3.5 3-5.3 7-5.3s6.4 1.8 7 5.3"/></svg>
+                    </span>
+                    <div><p class="section-kicker">RECEIVING PARTY</p><h3 id="beneficiary-title">Beneficiary Informations</h3></div>
+                </div>
+                <dl class="details-list">
+                    <div><dt>Beneficiary Name</dt><dd>PALESSONGA MAXIME</dd></div>
+                    <div><dt>Bank</dt><dd>LCB BANK</dd></div>
+                    <div><dt>IBAN</dt><dd class="long-value">CG3930012001262695500110281</dd></div>
+                    <div><dt>BIC</dt><dd>CRAGCGCGXXX</dd></div>
+                    <div><dt>Account Number</dt><dd>26955001102</dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <section class="documents-card" aria-labelledby="documents-title">
+            <div class="documents-copy">
+                <p class="section-kicker">TRANSACTION DOCUMENTS</p>
+                <h2 id="documents-title">Download your documents</h2>
+                <p>Document actions are shown for layout preview only. No receipt or SWIFT file is attached to this static mockup.</p>
+            </div>
+            <div class="document-actions">
+                <button class="document-button" type="button" disabled aria-disabled="true">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3 14.5v3h14v-3"/></svg>
+                    <span>Download Receipt</span>
+                    <small>Preview only</small>
+                </button>
+                <button class="document-button document-button-light" type="button" disabled aria-disabled="true">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3 14.5v3h14v-3"/></svg>
+                    <span>Download Swift MT103</span>
+                    <small>Preview only</small>
+                </button>
             </div>
         </section>
 
-        <section class="timeline-card" aria-labelledby="timeline-title">
-            <div class="section-heading timeline-heading">
+        <section class="tracking-card" aria-labelledby="live-tracking-title">
+            <div class="tracking-card-heading">
                 <div>
-                    <p class="section-kicker">OPERATION HISTORY</p>
-                    <h2 id="timeline-title">Status updates</h2>
+                    <p class="section-kicker">TRANSFER MONITORING</p>
+                    <h2 id="live-tracking-title">Live Tracking Status</h2>
                 </div>
-                <span class="update-count">3 updates</span>
+                <span class="status-badge status-complete"><i aria-hidden="true"></i> Completed / Approved</span>
             </div>
+            <div class="tracking-reference-row">
+                <div><span class="field-label">MTCN</span><strong>TRN-20261231170548-870874</strong></div>
+                <div class="elapsed-time"><span class="field-label">TIME ELAPSED SINCE INITIATION</span><strong>1 Day 22 Hours 15 Minutes 41 Seconds</strong></div>
+            </div>
+            <div class="progress-summary">
+                <div class="progress-label"><span>Overall Progress</span><strong>100%</strong></div>
+                <div class="progress-track" role="img" aria-label="Illustrative progress: 100 percent complete"><span></span></div>
+            </div>
+        </section>
 
-            <ol class="timeline">
-                <li class="timeline-item">
-                    <span class="timeline-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                    <div class="timeline-content">
-                        <div class="timeline-title-row">
-                            <h3>Operation created</h3>
-                            <time datetime="2027-01-01T08:30">01 Jan 2027 · 08:30</time>
-                        </div>
-                        <p class="timeline-default">The operation record was created and registered in the system.</p>
+        <section class="audit-card" aria-labelledby="audit-title">
+            <div class="audit-heading">
+                <div><p class="section-kicker">TRANSACTION RECORD</p><h2 id="audit-title">Audit Trail Timeline</h2></div>
+                <span class="audit-count">3 EVENTS</span>
+            </div>
+            <ol class="audit-timeline">
+                <li class="audit-event">
+                    <span class="audit-marker" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                    <div class="audit-event-content">
+                        <div class="audit-event-title"><h3>Transfer Initiated</h3><time datetime="2026-12-31T12:05">31/12/2026 12:05</time></div>
+                        <p>The financial order was submitted and provisioned from source balance.</p>
                     </div>
                 </li>
-                <li class="timeline-item">
-                    <span class="timeline-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                    <div class="timeline-content">
-                        <div class="timeline-title-row">
-                            <h3>Processing started</h3>
-                            <time datetime="2027-01-01T09:15">01 Jan 2027 · 09:15</time>
-                        </div>
-                        <p>The operation entered the processing stage.</p>
+                <li class="audit-event">
+                    <span class="audit-marker" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                    <div class="audit-event-content">
+                        <div class="audit-event-title"><h3>Compliance &amp; Anti-Money Laundering Review</h3></div>
+                        <p>Routing audit conducted by our internal international risk management department.</p>
+                        <span class="event-time-note">Time not specified in the supplied example</span>
                     </div>
                 </li>
-                <li class="timeline-item">
-                    <span class="timeline-marker is-latest"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
-                    <div class="timeline-content">
-                        <div class="timeline-title-row">
-                            <h3>Operation in transit</h3>
-                            <time datetime="2027-01-01T10:40">01 Jan 2027 · 10:40</time>
-                        </div>
-                        <p>The latest status indicates that the operation is in transit.</p>
+                <li class="audit-event">
+                    <span class="audit-marker audit-marker-current" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                    <div class="audit-event-content">
+                        <div class="audit-event-title"><h3>Funds Dispatched onto SWIFT Network</h3></div>
+                        <p>The transfer is authorized. Conversion cleared and sent to the receiving foreign institution.</p>
+                        <span class="event-time-note">Time not specified in the supplied example</span>
                     </div>
                 </li>
             </ol>
-            <p class="timeline-footnote">This is an illustrative history for interface preview only.</p>
         </section>
 
-        <section class="summary-card" aria-labelledby="summary-title">
-            <div class="section-heading">
-                <div>
-                    <p class="section-kicker">TRANSFER SUMMARY</p>
-                    <h2 id="summary-title">Operation details</h2>
-                </div>
+        <section class="financial-summary" aria-labelledby="financial-summary-title">
+            <div class="financial-summary-heading">
+                <p class="section-kicker">FINAL TRANSFER SUMMARY</p>
+                <h2 id="financial-summary-title">Payment overview</h2>
             </div>
-            <div class="summary-grid">
-                <div class="summary-item">
-                    <span class="field-label">SENDER</span>
-                    <strong>Alex Morgan</strong>
-                </div>
-                <div class="summary-item">
-                    <span class="field-label">RECIPIENT</span>
-                    <strong>Jordan Williams</strong>
-                </div>
-                <div class="summary-item summary-description">
-                    <span class="field-label">DESCRIPTION</span>
-                    <strong>International private client transfer</strong>
-                </div>
-            </div>
-            <p class="privacy-note">
-                <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="7.5" width="11" height="8" rx="1.5"/><path d="M6 7.5V5a3 3 0 0 1 6 0v2.5"/></svg>
-                Personal contact and banking details are not displayed on this public tracking page.
-            </p>
+            <dl class="financial-grid">
+                <div><dt>Ordering Customer</dt><dd>Lauder Ronald Steven</dd></div>
+                <div><dt>Beneficiary Target</dt><dd>PALESSONGA MAXIME</dd></div>
+                <div><dt>Amount Debited</dt><dd>37 500 000,00 USD</dd></div>
+                <div class="amount-received"><dt>Amount to Receive</dt><dd>+ 37 500 000,00 USD</dd></div>
+            </dl>
         </section>
 
-        <div class="page-actions">
-            <a class="primary-action" th:href="@{/tracking/details}">
-                <span>View operation details</span>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13m-5-5 5 5-5 5"/></svg>
+        <div class="bottom-actions">
+            <a class="back-action" th:href="@{/tracking}">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5 5-5-5 5-5"/></svg>
+                Back to tracking
             </a>
-            <a class="secondary-action" th:href="@{/tracking}">Track another operation</a>
         </div>
     </main>
 
