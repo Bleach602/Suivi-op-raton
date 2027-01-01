@@ -113,7 +113,8 @@
             <h2 id="login-title">Welcome back.</h2>
             <p class="modal-description" id="login-description">Sign in with your authorised credentials to continue.</p>
 
-            <div class="login-error" role="alert" th:if="${param.error}">The username or password is incorrect. Please try again.</div>
+            <div class="login-error login-locked" role="alert" th:if="${param.locked}">You have reached the maximum number of sign-in attempts. Please wait before trying again.</div>
+            <div class="login-error" role="alert" th:if="${param.error and !param.locked}">The username or password is incorrect. Please try again.</div>
             <div class="login-logout" role="status" th:if="${param.logout}">You have been signed out successfully.</div>
 
             <form class="login-form" th:action="@{/login}" method="post">
