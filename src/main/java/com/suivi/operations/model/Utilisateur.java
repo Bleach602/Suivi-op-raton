@@ -22,6 +22,9 @@ public class Utilisateur {
     @Column(name = "mot_de_passe", nullable = false, length = 255)
     private String motDePasse;
 
+    @Column(name = "telephone", length = 20)
+    private String telephone;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private Role role;
@@ -54,6 +57,7 @@ public class Utilisateur {
     public String getNom() { return nom; }
     public String getEmail() { return email; }
     public String getMotDePasse() { return motDePasse; }
+    public String getTelephone() { return telephone; }
     public Role getRole() { return role; }
     public boolean isActif() { return actif; }
     public LocalDateTime getDateCreation() { return dateCreation; }
@@ -61,6 +65,7 @@ public class Utilisateur {
     public void setNom(String nom) { this.nom = nom; }
     public void setEmail(String email) { this.email = email; }
     public void setMotDePasse(String motDePasse) { this.motDePasse = motDePasse; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
     public void setRole(Role role) { this.role = role; }
     public void setActif(boolean actif) { this.actif = actif; }
 }
