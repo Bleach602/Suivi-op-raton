@@ -158,7 +158,9 @@ public class PdfService {
     private PdfPTable table(int columns) {
         PdfPTable table = new PdfPTable(columns);
         table.setWidthPercentage(100);
-        table.setWidths(new float[]{34, 66});
+        if (columns == 2) {
+            table.setWidths(new float[]{34, 66});
+        }
         table.setSpacingAfter(8);
         return table;
     }
