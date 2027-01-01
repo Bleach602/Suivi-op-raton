@@ -82,14 +82,14 @@
         <section class="form-card" th:if="${codeRecherche == null}">
             <div class="section-title-row"><div><p class="eyebrow">RECORDS</p><h2>All operations</h2><p class="table-caption" th:text="${operationsPage.totalElements} + ' operation(s) registered'"></p></div><span class="page-size-label">30 per page</span></div>
             <div class="table-scroll" th:if="${!operationsPage.empty}">
-                <table class="admin-table"><thead><tr><th>Tracking reference</th><th>Sender</th><th>Recipient</th><th>Amount</th><th>Status</th><th>Created</th><th></th></tr></thead>
+                <table class="admin-table"><thead><tr><th>Tracking reference</th><th>Sender</th><th>Recipient</th><th>Amount</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
                     <tbody><tr th:each="item : ${operationsPage.content}">
                         <td><a class="table-reference" th:href="@{/admin/operations(code=${item.codeSuivi})}" th:text="${item.codeSuivi}"></a></td>
                         <td th:text="${item.expediteurNom}"></td><td th:text="${item.destinataireNom}"></td>
                         <td th:text="${#numbers.formatDecimal(item.montant, 1, 2)} + ' ' + ${item.devise}"></td>
                         <td><span class="status-label" th:text="${item.statut}"></span></td>
                         <td th:text="${#temporals.format(item.dateCreation, 'dd/MM/yyyy HH:mm')}"></td>
-                        <td><a class="table-action" th:href="@{/admin/operations(code=${item.codeSuivi})}">Open</a></td>
+                        <td><a class="table-action" th:href="@{/admin/operations(code=${item.codeSuivi})}" th:attr="aria-label='View details for operation ' + ${item.codeSuivi}">View details</a></td>
                     </tr></tbody>
                 </table>
             </div>
