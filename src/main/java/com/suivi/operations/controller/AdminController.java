@@ -73,7 +73,7 @@ public class AdminController {
                         "qrCodeDataUri",
                         qrCodeService.genererDataUri(urlSuivi)
                 );
-            } catch (IllegalStateException exception) {
+            } catch (RuntimeException exception) {
                 redirectAttributes.addFlashAttribute(
                         "flashWarning",
                         "L'opération a été enregistrée, mais le QR code n'a pas pu être généré."
