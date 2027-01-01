@@ -7,6 +7,7 @@ public record UtilisateurDTO(
         Long id,
         String nom,
         String email,
+        String telephone,
         Role role,
         boolean actif,
         LocalDateTime dateCreation

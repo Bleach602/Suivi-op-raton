@@ -39,9 +39,14 @@ public class Utilisateur {
     }
 
     public Utilisateur(String nom, String email, String motDePasse, Role role) {
+        this(nom, email, motDePasse, null, role);
+    }
+
+    public Utilisateur(String nom, String email, String motDePasse, String telephone, Role role) {
         this.nom = nom;
         this.email = email;
         this.motDePasse = motDePasse;
+        this.telephone = telephone;
         this.role = role;
         this.actif = true;
     }

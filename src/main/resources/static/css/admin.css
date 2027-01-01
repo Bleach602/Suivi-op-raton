@@ -588,3 +588,30 @@ body { font-size:16px; line-height:1.6; }
     outline: 3px solid rgba(168, 50, 50, .22);
     outline-offset: 2px;
 }
+
+
+/* Administrator profile */
+.profile-main { max-width: 900px; }
+.profile-form { display: grid; gap: 0; }
+.profile-section { min-width: 0; }
+.profile-security-note {
+    display: grid;
+    gap: 5px;
+    margin-top: 30px;
+    padding: 16px 18px;
+    color: #657187;
+    background: #F5F7FA;
+    border: 1px solid #E6EAF0;
+    border-radius: 11px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.profile-security-note strong { color: var(--navy); font-size: 13px; }
+.profile-form .form-actions { justify-content: flex-end; margin-top: 26px; }
+.profile-form .form-actions a { display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 560px) {
+    .profile-main { width: min(100% - 32px, 900px); padding-top: 28px; }
+    .profile-form .form-actions { flex-direction: column-reverse; }
+    .profile-form .form-actions .primary-button,
+    .profile-form .form-actions .secondary-button { width: 100%; }
+}
