@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -45,7 +46,7 @@ public class AdminController {
             @Valid @ModelAttribute("operationForm") OperationFormDTO formulaire,
             BindingResult bindingResult,
             @AuthenticationPrincipal UserDetails administrateur,
-            Model model
+            RedirectAttributes redirectAttributes
     ) {
         if (bindingResult.hasErrors()) {
             return "admin/new-operation";
@@ -53,8 +54,12 @@ public class AdminController {
 
         try {
             Operation operation = operationService.creerOperation(formulaire, administrateur.getUsername());
-            model.addAttribute("operationCreee", operation);
-            model.addAttribute("operationForm", formulaireVide());
+
+            redirectAttributes.addFlashAttribute("operationCreee", operation);
+            redirectAttributes.addFlashAttribute(
+                    "flashSuccess",
+                    "L'opération a été créée avec succès. Référence : " + operation.getCodeSuivi()
+            );
 
             try {
                 String urlSuivi = UriComponentsBuilder
@@ -64,15 +69,26 @@ public class AdminController {
                         .build()
                         .toUriString();
 
-                model.addAttribute("qrCodeDataUri", qrCodeService.genererDataUri(urlSuivi));
+                redirectAttributes.addFlashAttribute(
+                        "qrCodeDataUri",
+                        qrCodeService.genererDataUri(urlSuivi)
+                );
             } catch (IllegalStateException exception) {
-                model.addAttribute("qrCodeError", "The operation was saved, but the QR code could not be generated.");
+                redirectAttributes.addFlashAttribute(
+                        "flashWarning",
+                        "L'opération a été enregistrée, mais le QR code n'a pas pu être généré."
+                );
             }
         } catch (IllegalStateException exception) {
-            model.addAttribute("creationError", exception.getMessage());
+            redirectAttributes.addFlashAttribute("flashError", exception.getMessage());
+        } catch (RuntimeException exception) {
+            redirectAttributes.addFlashAttribute(
+                    "flashError",
+                    "Une erreur inattendue est survenue. L'opération n'a pas pu être créée."
+            );
         }
 
-        return "admin/new-operation";
+        return "redirect:/admin/operations/new";
     }
 
     @GetMapping("/operations")
