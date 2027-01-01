@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10294F">
-    <meta name="description" content="View the latest progress of your operation with Prestige International Trust Bank.">
+    <meta name="description" content="View an example of an operation tracking result with Prestige International Trust Bank.">
     <title>Transfer status | Prestige International Trust Bank</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
     <link rel="stylesheet" th:href="@{/css/tracking-result.css}">
@@ -28,23 +28,19 @@
             <p class="intro-copy">The latest information recorded for your tracking reference.</p>
         </div>
 
+        <div class="demo-notice" role="note">
+            <span class="demo-dot" aria-hidden="true"></span>
+            Demonstration view · Sample information
+        </div>
+
         <section class="reference-panel" aria-label="Tracking reference">
             <div class="reference-copy">
                 <span class="field-label">TRACKING REFERENCE</span>
-                <strong class="reference-code" th:text="${operation.codeSuivi}">PITB-2027-000101</strong>
+                <strong class="reference-code">PITB-2027-000101</strong>
             </div>
             <div class="status-block">
                 <span class="field-label">CURRENT STATUS</span>
-                <span class="status-badge"
-                      th:classappend="${operation.statut.name() == 'TERMINEE' ? 'status-complete' : (operation.statut.name() == 'BLOQUEE' ? 'status-hold' : 'status-progress')}"
-                      th:switch="${operation.statut.name()}">
-                    <span th:case="'CREEE'">Created</span>
-                    <span th:case="'EN_COURS'">Processing</span>
-                    <span th:case="'EN_LIVRAISON'">In transit</span>
-                    <span th:case="'BLOQUEE'">On hold</span>
-                    <span th:case="'TERMINEE'">Completed</span>
-                    <span th:case="*" th:text="${operation.statut}">Processing</span>
-                </span>
+                <span class="status-badge status-progress">In transit</span>
             </div>
         </section>
 
@@ -57,36 +53,25 @@
                 <span class="live-indicator"><i aria-hidden="true"></i> Latest recorded status</span>
             </div>
 
-            <div class="progress-track"
-                 th:classappend="${operation.statut.name() == 'BLOQUEE'} ? ' is-on-hold' : ''"
-                 th:if="${operation.statut.name() != 'BLOQUEE'}">
-                <div class="progress-line"><span
-                        th:style="${'width:' + (operation.statut.name() == 'CREEE' ? 8 : (operation.statut.name() == 'EN_COURS' ? 50 : (operation.statut.name() == 'EN_LIVRAISON' ? 78 : 100))) + '%'}"></span></div>
+            <div class="progress-track">
+                <div class="progress-line"><span style="width: 78%"></span></div>
                 <div class="progress-stages">
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'CREEE' ? 'is-current' : 'is-done'}">
+                    <div class="progress-stage is-done">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>Created</span>
                     </div>
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_COURS' ? 'is-current' : (operation.statut.name() == 'EN_LIVRAISON' or operation.statut.name() == 'TERMINEE' ? 'is-done' : '')}">
+                    <div class="progress-stage is-done">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>Processing</span>
                     </div>
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'EN_LIVRAISON' ? 'is-current' : (operation.statut.name() == 'TERMINEE' ? 'is-done' : '')}">
+                    <div class="progress-stage is-current">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>In transit</span>
                     </div>
-                    <div class="progress-stage" th:classappend="${operation.statut.name() == 'TERMINEE' ? 'is-current is-done' : ''}">
+                    <div class="progress-stage">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                         <span>Completed</span>
                     </div>
-                </div>
-            </div>
-
-            <div class="hold-notice" th:if="${operation.statut.name() == 'BLOQUEE'}" role="status">
-                <span class="hold-icon" aria-hidden="true">!</span>
-                <div>
-                    <strong>This operation is currently on hold.</strong>
-                    <p>Processing has been paused. Please refer to the latest update below or contact the institution through your usual channel.</p>
                 </div>
             </div>
         </section>
@@ -97,38 +82,42 @@
                     <p class="section-kicker">OPERATION HISTORY</p>
                     <h2 id="timeline-title">Status updates</h2>
                 </div>
-                <span class="update-count" th:text="${#lists.size(historique)} + ' updates'">3 updates</span>
+                <span class="update-count">3 updates</span>
             </div>
 
             <ol class="timeline">
-                <li class="timeline-item" th:each="event, iteration : ${historique}">
-                    <span class="timeline-marker" th:classappend="${iteration.first} ? ' is-latest'">
-                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>
-                    </span>
+                <li class="timeline-item">
+                    <span class="timeline-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
                     <div class="timeline-content">
                         <div class="timeline-title-row">
-                            <h3 th:switch="${event.nouveauStatut.name()}">
-                                <span th:case="'CREEE'">Operation created</span>
-                                <span th:case="'EN_COURS'">Processing started</span>
-                                <span th:case="'EN_LIVRAISON'">Operation in transit</span>
-                                <span th:case="'BLOQUEE'">Operation put on hold</span>
-                                <span th:case="'TERMINEE'">Operation completed</span>
-                                <span th:case="*" th:text="${event.nouveauStatut}">Status updated</span>
-                            </h3>
-                            <time th:text="${#temporals.format(event.dateChangement, 'dd MMM yyyy · HH:mm')}">01 Jan 2027 · 10:30</time>
+                            <h3>Operation created</h3>
+                            <time datetime="2027-01-01T08:30">01 Jan 2027 · 08:30</time>
                         </div>
-                        <p th:if="${event.commentaire != null and !#strings.isEmpty(event.commentaire)}"
-                           th:text="${event.commentaire}">The operation status has been updated.</p>
-                        <p class="timeline-default" th:unless="${event.commentaire != null and !#strings.isEmpty(event.commentaire)}">
-                            The operation record was updated.
-                        </p>
+                        <p class="timeline-default">The operation record was created and registered in the system.</p>
                     </div>
                 </li>
-                <li class="timeline-empty" th:if="${#lists.isEmpty(historique)}">
-                    No status update is available yet.
+                <li class="timeline-item">
+                    <span class="timeline-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                    <div class="timeline-content">
+                        <div class="timeline-title-row">
+                            <h3>Processing started</h3>
+                            <time datetime="2027-01-01T09:15">01 Jan 2027 · 09:15</time>
+                        </div>
+                        <p>The operation entered the processing stage.</p>
+                    </div>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-marker is-latest"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
+                    <div class="timeline-content">
+                        <div class="timeline-title-row">
+                            <h3>Operation in transit</h3>
+                            <time datetime="2027-01-01T10:40">01 Jan 2027 · 10:40</time>
+                        </div>
+                        <p>The latest status indicates that the operation is in transit.</p>
+                    </div>
                 </li>
             </ol>
-            <p class="timeline-footnote">Updates are displayed in the order recorded by the institution.</p>
+            <p class="timeline-footnote">This is an illustrative history for interface preview only.</p>
         </section>
 
         <section class="summary-card" aria-labelledby="summary-title">
@@ -141,15 +130,15 @@
             <div class="summary-grid">
                 <div class="summary-item">
                     <span class="field-label">SENDER</span>
-                    <strong th:text="${operation.expediteurNom}">Sender name</strong>
+                    <strong>Alex Morgan</strong>
                 </div>
                 <div class="summary-item">
                     <span class="field-label">RECIPIENT</span>
-                    <strong th:text="${operation.destinataireNom}">Recipient name</strong>
+                    <strong>Jordan Williams</strong>
                 </div>
                 <div class="summary-item summary-description">
                     <span class="field-label">DESCRIPTION</span>
-                    <strong th:text="${#strings.isEmpty(operation.description) ? 'Not specified' : operation.description}">Operation description</strong>
+                    <strong>International private client transfer</strong>
                 </div>
             </div>
             <p class="privacy-note">
@@ -159,7 +148,7 @@
         </section>
 
         <div class="page-actions">
-            <a class="primary-action" th:href="@{/tracking/details(code=${operation.codeSuivi})}">
+            <a class="primary-action" th:href="@{/tracking/details}">
                 <span>View operation details</span>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13m-5-5 5 5-5 5"/></svg>
             </a>
@@ -168,7 +157,7 @@
     </main>
 
     <footer class="site-footer">
-        <span>© <span th:text="${#dates.year(#dates.createNow())}">2027</span> Prestige International Trust Bank</span>
+        <span>© 2027 Prestige International Trust Bank</span>
         <span class="footer-slogan">TRUST BEYOND BORDERS.</span>
     </footer>
 </div>
