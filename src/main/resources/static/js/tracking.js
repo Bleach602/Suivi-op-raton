@@ -53,6 +53,7 @@
             if (remaining <= 0) {
                 window.clearInterval(loginRetryInterval);
                 setLoginAvailability(false);
+                loginLocked.hidden = true;
                 return;
             }
             remaining -= 1;
