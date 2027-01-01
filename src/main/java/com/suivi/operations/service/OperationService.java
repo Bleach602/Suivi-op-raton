@@ -50,6 +50,10 @@ public class OperationService {
         operation.setExpediteurContact(normaliser(formulaire.expediteurContact()));
         operation.setDestinataireNom(formulaire.destinataireNom().trim());
         operation.setDestinataireContact(normaliser(formulaire.destinataireContact()));
+        operation.setBanqueBeneficiaire(normaliser(formulaire.banqueBeneficiaire()));
+        operation.setIbanBeneficiaire(normaliser(formulaire.ibanBeneficiaire()));
+        operation.setBicBeneficiaire(normaliser(formulaire.bicBeneficiaire()));
+        operation.setNumeroCompteBeneficiaire(normaliser(formulaire.numeroCompteBeneficiaire()));
         operation.setDescription(normaliser(formulaire.description()));
         operation.setMontant(formulaire.montant());
         operation.setDevise(formulaire.devise());
@@ -128,6 +132,10 @@ public class OperationService {
                 operation.getExpediteurContact(),
                 operation.getDestinataireNom(),
                 operation.getDestinataireContact(),
+                operation.getBanqueBeneficiaire(),
+                operation.getIbanBeneficiaire(),
+                operation.getBicBeneficiaire(),
+                operation.getNumeroCompteBeneficiaire(),
                 operation.getDescription(),
                 operation.getMontant(),
                 operation.getDevise(),

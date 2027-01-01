@@ -157,6 +157,6 @@ public class AdminController {
     }
 
     private OperationFormDTO formulaireVide() {
-        return new OperationFormDTO("", "", "", "", "", null, "USD");
+        return new OperationFormDTO("", "", "", "", "", "", "", "", "", null, "USD");
     }
 }

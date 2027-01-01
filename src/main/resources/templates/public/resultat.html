@@ -1,43 +1,59 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10294F"><meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Consultation des informations enregistrées pour une référence de suivi.">
-<title>Détails de l'opération | Prestige International Trust Bank</title>
+<meta name="description" content="Operation details recorded in the PITB demonstration application.">
+<title>Transfer Details | Prestige International Trust Bank</title>
 <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" th:href="@{/css/tracking-result.css}"><script th:src="@{/js/tracking-result.js}" defer></script>
 </head>
 <body><div class="page-shell">
-<div class="demo-banner" role="note"><strong>ENVIRONNEMENT DE DÉMONSTRATION</strong><span>INFORMATIONS ISSUES DE LA BASE PITB — ELLES NE CONSTITUENT PAS UNE PREUVE NI UNE CONFIRMATION BANCAIRE.</span></div>
+<div class="demo-banner" role="note"><strong>DEMONSTRATION ENVIRONMENT</strong><span>DISPLAYED INFORMATION IS RECORDED IN THE PITB APPLICATION. IT IS NOT PROOF OF PAYMENT OR BANK CONFIRMATION.</span></div>
 <header class="site-header">
-<a class="brand" th:href="@{/tracking}" aria-label="Retour au suivi"><img class="brand-logo" th:src="@{/img/pitb-logo.svg}" src="/img/pitb-logo.svg" alt="Prestige International Trust Bank"></a>
-<div class="header-client"><div class="client-meta"><span class="client-name" th:text="${operation.destinataireNom}">Nom du bénéficiaire</span><span class="client-id">Bénéficiaire enregistré</span></div>
-<a class="logout-link" th:href="@{/tracking}" aria-label="Quitter les détails et revenir au suivi" title="Retour au suivi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg></a></div>
+<a class="brand" th:href="@{/tracking}" aria-label="Return to tracking"><img class="brand-logo" th:src="@{/img/pitb-logo.svg}" src="/img/pitb-logo.svg" alt="Prestige International Trust Bank"></a>
+<a class="back-link" th:href="@{/tracking}">Back to tracking</a>
 </header>
 <main class="main-content">
-<section class="intro" aria-labelledby="page-title"><p class="eyebrow">SUIVI D'OPÉRATION</p><h1 id="page-title">Détails de l'opération</h1>
-<div class="reference-line"><span class="reference-label">Référence</span><code class="reference-code" id="tracking-reference" th:text="${trackingCode}">TRN-YYYYMMDDHHMMSS-XXXXXX</code><button class="copy-btn" type="button" data-copy-reference aria-label="Copier la référence"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 13V4.5A1.5 1.5 0 0 1 5.5 3H13"/></svg></button><span class="copy-feedback" role="status" aria-live="polite"></span></div></section>
-<section class="bubble bubble-hero" aria-labelledby="amount-title"><div class="status-row"><span class="status-badge" th:classappend="${' status-' + statusClass}"><i class="status-dot" aria-hidden="true"></i><span th:text="${statusLabel}">Statut</span></span></div>
-<div class="amount-block"><span class="field-label" id="amount-title">Montant de l'opération</span><strong class="amount-value"><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'WHITESPACE', 2, 'COMMA')}">0,00</span> <span class="currency" th:text="${operation.devise}">USD</span></strong><span class="amount-caption" th:text="${operation.description != null and !#strings.isEmpty(operation.description) ? operation.description : 'Opération enregistrée dans le système PITB'}">Description de l'opération</span></div></section>
-<section class="bubble" aria-labelledby="parties-title"><h2 class="bubble-title" id="parties-title">Parties et dates</h2><dl class="detail-list">
-<div class="detail-row"><dt class="field-label">Donneur d'ordre</dt><dd class="field-value" th:text="${operation.expediteurNom}">Nom de l'expéditeur</dd></div>
-<div class="detail-row"><dt class="field-label">Bénéficiaire</dt><dd class="field-value field-value-strong" th:text="${operation.destinataireNom}">Nom du bénéficiaire</dd></div>
-<div class="detail-row"><dt class="field-label">Date de création</dt><dd class="field-value numeric" th:text="${creationDate}">—</dd></div>
-<div class="detail-row"><dt class="field-label">Dernière mise à jour</dt><dd class="field-value numeric" th:text="${updateDate}">—</dd></div>
+<section class="intro" aria-labelledby="page-title"><p class="eyebrow">TRANSFER OVERVIEW</p><h1 id="page-title">Transfer Details</h1>
+<div class="reference-line"><span class="reference-label">Transfer reference</span><code class="reference-code" id="tracking-reference" th:text="'#' + ${operation.codeSuivi}">#TRN-YYYYMMDDHHMMSS-XXXXXX</code><button class="copy-btn" type="button" data-copy-reference aria-label="Copy reference"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M4 13V4.5A1.5 1.5 0 0 1 5.5 3H13"/></svg></button><span class="copy-feedback" role="status" aria-live="polite"></span></div></section>
+<section class="hero-card" aria-labelledby="transfer-amount">
+<div class="hero-topline"><span class="status-badge" th:classappend="${' status-' + statusClass}"><i class="status-dot" aria-hidden="true"></i><span th:text="${statusLabel}">Pending</span></span><span class="hero-beneficiary" th:text="${operation.destinataireNom}">Beneficiary name</span></div>
+<h2 class="hero-amount" id="transfer-amount"><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'COMMA', 2, 'POINT')}">37,500,000.00</span><span class="hero-currency" th:text="${operation.devise == 'USD' ? '$' : operation.devise}">$</span></h2>
+<p class="hero-description" th:text="${operation.description}">Transfer description</p>
+</section>
+<section class="info-card" aria-labelledby="transfer-info-title">
+<div class="card-heading"><span class="card-index">01</span><h2 id="transfer-info-title">Transfer Information</h2></div>
+<dl class="info-grid">
+<div class="info-item"><dt>Reference</dt><dd class="mono" th:text="${operation.codeSuivi}">TRN-YYYYMMDDHHMMSS-XXXXXX</dd></div>
+<div class="info-item"><dt>Amount</dt><dd class="amount-green"><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'COMMA', 2, 'POINT')}">37,500,000.00</span><span th:text="${operation.devise == 'USD' ? '$' : operation.devise}">$</span></dd></div>
+<div class="info-item"><dt>Date</dt><dd th:text="${creationDate}">31/12/2026 12:05</dd></div>
+<div class="info-item info-item-wide"><dt>Description</dt><dd th:text="${operation.description}">Transfer description</dd></div>
 </dl></section>
-<section class="bubble" aria-labelledby="history-title"><h2 class="bubble-title" id="history-title">Historique des statuts</h2>
-<p class="empty-history" th:if="${#lists.isEmpty(history)}">Aucun changement de statut n'est enregistré pour le moment.</p>
-<ol class="status-history" th:if="${!#lists.isEmpty(history)}">
-<li class="history-entry" th:each="entry : ${history}">
-<div class="history-marker" aria-hidden="true"></div>
-<div class="history-content"><strong th:text="${entry.nouveauStatut}">Statut</strong><span class="history-transition" th:text="${entry.ancienStatut + ' → ' + entry.nouveauStatut}">Ancien statut → Nouveau statut</span><time class="history-date" th:text="${entry.dateChangement}">Date</time></div>
-</li>
-</ol></section>
-<section class="bubble bubble-actions" aria-labelledby="actions-title"><h2 class="bubble-title" id="actions-title">Documents</h2><p class="document-note">Les actions de téléchargement seront activées après validation des informations affichées sur cette page.</p><p class="document-note">Les documents proposés dans cet environnement resteront des spécimens de démonstration et ne constitueront pas des preuves de transfert ou de validation bancaire.</p></section>
+<section class="info-card" aria-labelledby="beneficiary-title">
+<div class="card-heading"><span class="card-index">02</span><h2 id="beneficiary-title">Beneficiary Details</h2></div>
+<dl class="info-grid">
+<div class="info-item"><dt>Beneficiary Name</dt><dd class="value-strong" th:text="${operation.destinataireNom}">Beneficiary name</dd></div>
+<div class="info-item"><dt>Bank</dt><dd th:text="${operation.banqueBeneficiaire != null ? operation.banqueBeneficiaire : 'Not provided'}">Bank name</dd></div>
+<div class="info-item"><dt>IBAN</dt><dd class="sensitive-value"><span class="mono" data-sensitive-value th:attr="data-masked=${operation.ibanBeneficiaire != null and #strings.length(operation.ibanBeneficiaire) > 8 ? #strings.substring(operation.ibanBeneficiaire,0,4) + ' •••• •••• ' + #strings.substring(operation.ibanBeneficiaire,#strings.length(operation.ibanBeneficiaire)-4) : 'Not provided'},data-full=${operation.ibanBeneficiaire}" th:text="${operation.ibanBeneficiaire != null and #strings.length(operation.ibanBeneficiaire) > 8 ? #strings.substring(operation.ibanBeneficiaire,0,4) + ' •••• •••• ' + #strings.substring(operation.ibanBeneficiaire,#strings.length(operation.ibanBeneficiaire)-4) : 'Not provided'}">CG39 •••• •••• 0281</span><button class="reveal-btn" type="button" data-reveal aria-expanded="false" th:if="${operation.ibanBeneficiaire != null}">Show</button></dd></div>
+<div class="info-item"><dt>BIC</dt><dd class="mono" th:text="${operation.bicBeneficiaire != null ? operation.bicBeneficiaire : 'Not provided'}">BIC</dd></div>
+<div class="info-item"><dt>Account Number</dt><dd class="sensitive-value"><span class="mono" data-sensitive-value th:attr="data-masked=${operation.numeroCompteBeneficiaire != null and #strings.length(operation.numeroCompteBeneficiaire) > 4 ? '•••• •••• ' + #strings.substring(operation.numeroCompteBeneficiaire,#strings.length(operation.numeroCompteBeneficiaire)-4) : 'Not provided'},data-full=${operation.numeroCompteBeneficiaire}" th:text="${operation.numeroCompteBeneficiaire != null and #strings.length(operation.numeroCompteBeneficiaire) > 4 ? '•••• •••• ' + #strings.substring(operation.numeroCompteBeneficiaire,#strings.length(operation.numeroCompteBeneficiaire)-4) : 'Not provided'}">•••• •••• 1011</span><button class="reveal-btn" type="button" data-reveal aria-expanded="false" th:if="${operation.numeroCompteBeneficiaire != null}">Show</button></dd></div>
+</dl></section>
+<section class="info-card" aria-labelledby="payment-summary-title">
+<div class="card-heading"><span class="card-index">03</span><h2 id="payment-summary-title">Payment Summary</h2></div>
+<dl class="info-grid summary-grid">
+<div class="info-item"><dt>Ordering Customer</dt><dd class="value-strong" th:text="${operation.expediteurNom}">Ordering customer</dd></div>
+<div class="info-item"><dt>Amount Debited</dt><dd class="amount-green"><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'WHITESPACE', 2, 'COMMA')}">37 500 000,00</span><span th:text="${operation.devise}">USD</span></dd></div>
+<div class="info-item"><dt>Beneficiary Target</dt><dd class="value-strong" th:text="${operation.destinataireNom}">Beneficiary name</dd></div>
+<div class="info-item"><dt>Amount to Receive</dt><dd class="amount-green amount-receive"><span aria-hidden="true">+</span><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'WHITESPACE', 2, 'COMMA')}">37 500 000,00</span><span th:text="${operation.devise}">USD</span></dd></div>
+</dl></section>
+<section class="document-actions" aria-label="Document actions">
+<button class="document-button receipt-button" type="button" disabled aria-disabled="true"><span aria-hidden="true">↓</span><span>Receipt</span></button>
+<button class="document-button swift-button" type="button" disabled aria-disabled="true"><span aria-hidden="true">↗</span><span>SWIFT MT103</span></button>
+<p class="action-note">Document downloads will be enabled after this information has been reviewed.</p>
+</section>
 </main>
-<footer class="site-footer"><div class="footer-legal"><span>© 2027 Prestige International Trust Bank</span><nav aria-label="Informations légales"><a href="#legal-notice">Mentions légales</a><a href="#privacy-notice">Confidentialité</a><a href="#security-notice">Sécurité</a></nav>
-<p class="footer-regulatory" id="legal-notice">Maquette illustrative : aucun agrément, autorité de tutelle ou numéro d'autorisation bancaire n'est revendiqué.</p><span class="sr-only" id="privacy-notice">Les informations affichées sont celles enregistrées dans l'application.</span><span class="sr-only" id="security-notice">Ne partagez pas vos références de suivi.</span></div><span class="footer-slogan">TRUST BEYOND BORDERS.</span></footer>
+<footer class="site-footer"><div class="footer-legal"><span>© 2027 Prestige International Trust Bank</span><p class="footer-regulatory">Demonstration interface only. No banking licence, regulatory authority or authorization is claimed.</p></div><span class="footer-slogan">TRUST BEYOND BORDERS.</span></footer>
 </div></body></html>

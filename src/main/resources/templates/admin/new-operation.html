@@ -89,6 +89,17 @@
                 <div class="form-divider"></div>
                 <div class="form-section-heading">
                     <span>02</span>
+                    <div><h2>Beneficiary bank details</h2><p>Optional destination account information shown on the public transfer details.</p></div>
+                </div>
+                <div class="form-grid">
+                    <div class="field-group"><label for="beneficiary-bank">Beneficiary bank</label><input id="beneficiary-bank" type="text" th:field="*{banqueBeneficiaire}" maxlength="150" autocomplete="off"></div>
+                    <div class="field-group"><label for="beneficiary-iban">IBAN</label><input id="beneficiary-iban" type="text" th:field="*{ibanBeneficiaire}" maxlength="34" autocomplete="off" spellcheck="false"></div>
+                    <div class="field-group"><label for="beneficiary-bic">BIC / SWIFT</label><input id="beneficiary-bic" type="text" th:field="*{bicBeneficiaire}" maxlength="11" autocomplete="off" spellcheck="false"></div>
+                    <div class="field-group"><label for="beneficiary-account">Account number</label><input id="beneficiary-account" type="text" th:field="*{numeroCompteBeneficiaire}" maxlength="40" autocomplete="off" spellcheck="false"></div>
+                </div>
+                <div class="form-divider"></div>
+                <div class="form-section-heading">
+                    <span>03</span>
                     <div><h2>Operation details</h2><p>Describe the operation and specify its declared amount and currency.</p></div>
                 </div>
 
@@ -118,7 +129,7 @@
 
                 <div class="form-divider"></div>
                 <div class="form-section-heading">
-                    <span>03</span>
+                    <span>04</span>
                     <div><h2>System-generated information</h2><p>These values are assigned automatically after successful creation.</p></div>
                 </div>
                 <div class="generated-grid">

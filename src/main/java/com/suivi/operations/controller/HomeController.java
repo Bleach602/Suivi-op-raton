@@ -25,7 +25,7 @@ public class HomeController {
     private static final Pattern TRACKING_REFERENCE =
             Pattern.compile("^TRN-\\d{14}-\\d{6}$");
     private static final DateTimeFormatter DISPLAY_DATE =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy 'à' HH:mm");
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private final OperationService operationService;
     private final AttemptLimitService attemptLimitService;
@@ -128,11 +128,11 @@ public class HomeController {
 
     private String libelleStatut(StatutOperation statut) {
         return switch (statut) {
-            case CREEE -> "Créée";
-            case EN_COURS -> "En cours";
-            case EN_LIVRAISON -> "En livraison";
-            case BLOQUEE -> "Bloquée";
-            case TERMINEE -> "Terminée";
+            case CREEE -> "Pending";
+            case EN_COURS -> "In progress";
+            case EN_LIVRAISON -> "In delivery";
+            case BLOQUEE -> "Blocked";
+            case TERMINEE -> "Completed";
         };
     }
 

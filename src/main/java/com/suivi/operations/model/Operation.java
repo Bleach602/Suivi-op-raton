@@ -29,6 +29,18 @@ public class Operation {
     @Column(name = "destinataire_contact", length = 100)
     private String destinataireContact;
 
+    @Column(name = "banque_beneficiaire", length = 150)
+    private String banqueBeneficiaire;
+
+    @Column(name = "iban_beneficiaire", length = 34)
+    private String ibanBeneficiaire;
+
+    @Column(name = "bic_beneficiaire", length = 11)
+    private String bicBeneficiaire;
+
+    @Column(name = "numero_compte_beneficiaire", length = 40)
+    private String numeroCompteBeneficiaire;
+
     @Column(length = 1000)
     private String description;
 
@@ -78,6 +90,10 @@ public class Operation {
     public String getExpediteurContact() { return expediteurContact; }
     public String getDestinataireNom() { return destinataireNom; }
     public String getDestinataireContact() { return destinataireContact; }
+    public String getBanqueBeneficiaire() { return banqueBeneficiaire; }
+    public String getIbanBeneficiaire() { return ibanBeneficiaire; }
+    public String getBicBeneficiaire() { return bicBeneficiaire; }
+    public String getNumeroCompteBeneficiaire() { return numeroCompteBeneficiaire; }
     public String getDescription() { return description; }
     public BigDecimal getMontant() { return montant; }
     public String getDevise() { return devise; }
@@ -91,6 +107,10 @@ public class Operation {
     public void setExpediteurContact(String expediteurContact) { this.expediteurContact = expediteurContact; }
     public void setDestinataireNom(String destinataireNom) { this.destinataireNom = destinataireNom; }
     public void setDestinataireContact(String destinataireContact) { this.destinataireContact = destinataireContact; }
+    public void setBanqueBeneficiaire(String banqueBeneficiaire) { this.banqueBeneficiaire = banqueBeneficiaire; }
+    public void setIbanBeneficiaire(String ibanBeneficiaire) { this.ibanBeneficiaire = ibanBeneficiaire; }
+    public void setBicBeneficiaire(String bicBeneficiaire) { this.bicBeneficiaire = bicBeneficiaire; }
+    public void setNumeroCompteBeneficiaire(String numeroCompteBeneficiaire) { this.numeroCompteBeneficiaire = numeroCompteBeneficiaire; }
     public void setDescription(String description) { this.description = description; }
     public void setMontant(BigDecimal montant) { this.montant = montant; }
     public void setDevise(String devise) { this.devise = devise; }
