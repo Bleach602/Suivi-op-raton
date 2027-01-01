@@ -70,6 +70,12 @@ public class OperationService {
     }
 
     @Transactional(readOnly = true)
+    public boolean existeParReference(String reference) {
+        return reference != null && !reference.isBlank()
+                && operationRepository.existsByCodeSuivi(reference.trim());
+    }
+
+    @Transactional(readOnly = true)
     public OperationDetailDTO rechercherParReference(String reference) {
         if (reference == null || reference.isBlank()) {
             return null;

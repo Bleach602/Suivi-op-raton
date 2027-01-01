@@ -1,0 +1,28 @@
+.verification-progress {
+    margin-top: 26px;
+    padding: 24px;
+    border: 1px solid rgba(16, 41, 79, .12);
+    border-radius: 14px;
+    background: #fbfcfe;
+}
+.verification-progress[hidden], .tracking-retry[hidden] { display: none; }
+.verification-heading { display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom:20px; }
+.verification-heading strong { color:#10294F; font-size:12px; letter-spacing:.12em; }
+.verification-heading span { color:#8b96a5; font:11px 'IBM Plex Mono',monospace; }
+.verification-steps { list-style:none; margin:0; padding:0; display:grid; gap:16px; }
+.verification-step { display:flex; align-items:flex-start; gap:13px; opacity:.58; transition:opacity .25s ease; }
+.verification-step.is-active,.verification-step.is-complete { opacity:1; }
+.step-indicator { width:18px; height:18px; flex:0 0 18px; border:2px solid #c5ccd5; border-radius:50%; margin-top:2px; position:relative; }
+.is-active .step-indicator { border-color:#b58a32; border-top-color:transparent; animation:verification-spin .8s linear infinite; }
+.is-complete .step-indicator { background:#218653; border-color:#218653; }
+.is-complete .step-indicator:after { content:""; position:absolute; width:8px; height:4px; border-left:2px solid white; border-bottom:2px solid white; transform:rotate(-45deg); left:3px; top:4px; }
+.step-copy { display:grid; gap:4px; }
+.step-copy strong { color:#10294F; font-size:13px; font-weight:600; }
+.step-copy span { color:#748093; font-size:12px; line-height:1.5; }
+.tracking-progress-message { margin:18px 0 0; color:#a43b35; font-size:13px; line-height:1.5; }
+.tracking-retry { margin-top:14px; padding:13px 15px; border-radius:10px; background:#fff5e7; color:#805a1c; font-size:13px; }
+.tracking-retry strong { font-family:'IBM Plex Mono',monospace; }
+.track-button:disabled { opacity:.6; cursor:not-allowed; }
+@keyframes verification-spin { to { transform:rotate(360deg); } }
+@media (max-width:480px) { .verification-progress { padding:18px; } .verification-heading { align-items:flex-start; flex-direction:column; gap:6px; } }
+@media (prefers-reduced-motion:reduce) { .is-active .step-indicator { animation:none; border-top-color:#b58a32; } }

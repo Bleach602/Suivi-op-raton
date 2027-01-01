@@ -35,7 +35,7 @@
             <div>
                 <p class="eyebrow">PRIVATE CLIENT SERVICES</p>
                 <h1>Transfer <span>Details</span></h1>
-                <p class="heading-reference">TRN-20261231170548-870874</p>
+                <p class="heading-reference"><span th:text="${trackingCode}">TRN-20261231170548-870874</span></p>
             </div>
             <span class="page-tag">TRANSACTION OVERVIEW</span>
         </div>
@@ -44,7 +44,7 @@
             <div class="transaction-topline">
                 <div>
                     <p class="section-kicker">TRANSACTION NUMBER</p>
-                    <h2 id="transaction-title">#TRN-20261231170548-870874</h2>
+                    <h2 id="transaction-title">#<span th:text="${trackingCode}">TRN-20261231170548-870874</span></h2>
                 </div>
                 <span class="status-badge status-complete"><i aria-hidden="true"></i> Completed / Approved</span>
             </div>
@@ -160,7 +160,7 @@
                 <span class="status-badge status-complete"><i aria-hidden="true"></i> Completed / Approved</span>
             </div>
             <div class="tracking-reference-row">
-                <div><span class="field-label">MTCN</span><strong>TRN-20261231170548-870874</strong></div>
+                <div><span class="field-label">MTCN</span><strong><span th:text="${trackingCode}">TRN-20261231170548-870874</span></strong></div>
                 <div class="elapsed-time"><span class="field-label">TIME ELAPSED SINCE INITIATION</span><strong>1 Day 22 Hours 15 Minutes 41 Seconds</strong></div>
             </div>
             <div class="progress-summary">

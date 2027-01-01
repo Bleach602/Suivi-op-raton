@@ -1,5 +1,6 @@
 package com.suivi.operations.config;
 
+import com.suivi.operations.service.AttemptLimitService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -8,7 +9,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -24,8 +27,21 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        AuthenticationSuccessHandler successHandler = (request, response, authentication) -> {
+    AuthenticationFailureHandler authenticationFailureHandler(AttemptLimitService attemptLimitService) {
+        return (request, response, exception) -> {
+            attemptLimitService.registerFailure(
+                    "login", TrackingAttemptFilter.loginIdentity(request),
+                    TrackingAttemptFilter.LOGIN_DELAYS);
+            response.sendRedirect("/tracking?error");
+        };
+    }
+
+    @Bean
+    AuthenticationSuccessHandler authenticationSuccessHandler(AttemptLimitService attemptLimitService) {
+        return (request, response, authentication) -> {
+            attemptLimitService.registerSuccess(
+                    "login", TrackingAttemptFilter.loginIdentity(request));
+
             boolean admin = authentication.getAuthorities().stream()
                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
             boolean systemAdmin = authentication.getAuthorities().stream()
@@ -39,12 +55,23 @@ public class SecurityConfig {
                 response.sendRedirect("/tracking?accessDenied");
             }
         };
+    }
+
+    @Bean
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            AttemptLimitService attemptLimitService,
+            AuthenticationFailureHandler authenticationFailureHandler,
+            AuthenticationSuccessHandler authenticationSuccessHandler) throws Exception {
 
         http
+                .addFilterBefore(new TrackingAttemptFilter(attemptLimitService),
+                        UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
-                                "/", "/tracking", "/tracking/result/**", "/tracking/result/swift",
-                                "/css/**", "/js/**", "/img/**", "/favicon.ico", "/error"
+                                "/", "/tracking", "/tracking/verify", "/tracking/result/**",
+                                "/tracking/result/swift", "/css/**", "/js/**", "/img/**",
+                                "/favicon.ico", "/error"
                         ).permitAll()
                         .requestMatchers("/admin-systeme/**").hasRole("ADMIN_SYSTEME")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -53,8 +80,8 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/tracking")
                         .loginProcessingUrl("/login")
-                        .failureUrl("/tracking?error")
-                        .successHandler(successHandler)
+                        .failureHandler(authenticationFailureHandler)
+                        .successHandler(authenticationSuccessHandler)
                         .permitAll()
                 )
                 .logout(logout -> logout
