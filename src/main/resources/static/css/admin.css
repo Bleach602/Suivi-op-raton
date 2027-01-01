@@ -229,3 +229,61 @@ body { font:16px/24px normal "Helvetica Neue",Helvetica,Arial,sans-serif; }
 h1, h2, h3, .welcome-block h1, .workspace-heading h1 { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
 .welcome-block h1, .workspace-heading h1 { font-weight:700; }
 input, input::placeholder, code, .reference-value, .mono { font-family:Consolas,Monaco,"Courier New",Courier,monospace; }
+
+
+/* PITB readability pass — stronger administration typography and header balance */
+body { font-size:16px; line-height:1.6; }
+.admin-header { min-height:104px; gap:28px; padding:0 40px; }
+.admin-header .brand img { width:clamp(270px,27vw,330px); }
+.header-right { gap:22px; }
+.portal-label, .back-home { font-size:13px; }
+.logout-button { font-size:14px; }
+.welcome-block h1, .workspace-heading h1 { font-size:clamp(38px,4.5vw,54px); }
+.welcome-copy { font-size:16px; line-height:1.7; }
+.eyebrow { font-size:11px; }
+.action-index { font-size:11px; }
+.action-copy strong { font-size:17px; }
+.action-copy small { font-size:14px; line-height:1.55; }
+.admin-footnote { font-size:13px; }
+.admin-footer { font-size:11px; }
+.back-link { font-size:14px; }
+.prototype-notice { font-size:13px; }
+.form-section-heading h2 { font-size:20px; }
+.form-section-heading p { font-size:14px; }
+.field-group label, .search-card > label { font-size:14px; }
+.field-group input, .field-group textarea, .field-group select, .search-row input { font-size:15px; }
+.generated-grid span { font-size:12px; }
+.generated-grid strong { font-size:14px; }
+.primary-button, .secondary-button { font-size:14px; }
+.form-help { font-size:12px; }
+.empty-state strong { font-size:15px; }
+.empty-state p { font-size:13px; }
+@media (max-width:700px) {
+ .admin-header { min-height:84px; padding:0 22px; gap:14px; }
+ .admin-header .brand img { width:clamp(165px,35vw,220px); }
+ .header-right { gap:12px; }
+ .portal-label, .back-home { font-size:11px; }
+ .logout-button { font-size:12px; }
+ .action-copy strong { font-size:16px; }
+ .action-copy small { font-size:13px; }
+}
+@media (max-width:480px) {
+ .admin-header { min-height:78px; padding:0 16px; gap:9px; }
+ .admin-header .brand img { width:145px; }
+ .header-right { gap:8px; }
+ .portal-label { display:none; }
+ .back-home, .logout-button { font-size:12px; }
+ .welcome-block h1, .workspace-heading h1 { font-size:34px; }
+ .welcome-copy { font-size:14px; }
+ .action-copy strong { font-size:14px; }
+ .action-copy small { font-size:12px; }
+ .admin-footer { font-size:10px; }
+ .field-group label, .search-card > label { font-size:13px; }
+ .field-group input, .field-group textarea, .field-group select, .search-row input { font-size:14px; }
+}
+@media (max-width:390px) {
+ .admin-header { min-height:74px; padding:0 12px; gap:6px; }
+ .admin-header .brand img { width:137px; }
+ .header-right { gap:6px; }
+ .back-home, .logout-button { font-size:11px; }
+}

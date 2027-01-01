@@ -137,3 +137,21 @@ body {
 .notice, .paper-header, .paper-footer, .download-button, .back-link {
  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+
+
+/* PITB readability pass — document controls; transaction payload stays monospace */
+.notice { font-size:14px; line-height:1.6; }
+.paper-header { font-size:15px; }
+.paper-header span { font-size:12px; }
+.paper-header strong { font-size:14px; }
+.mono-section h2 { font-size:14px; }
+.mono-section p, .field { font-size:13px; }
+.paper-footer { font-size:12px; }
+.download-button { font-size:14px; }
+.back-link { font-size:13px; }
+@media (max-width:600px) {
+ .notice { font-size:12px; }
+ .paper-header { font-size:13px; }
+ .mono-section p, .field { font-size:11px; }
+ .paper-footer { font-size:11px; }
+}
