@@ -61,7 +61,7 @@
                  th:classappend="${operation.statut.name() == 'BLOQUEE'} ? ' is-on-hold' : ''"
                  th:if="${operation.statut.name() != 'BLOQUEE'}">
                 <div class="progress-line"><span
-                        th:style="'width:' + ${operation.statut.name() == 'CREEE' ? 8 : (operation.statut.name() == 'EN_COURS' ? 50 : (operation.statut.name() == 'EN_LIVRAISON' ? 78 : 100))} + '%'"></span></div>
+                        th:style="${'width:' + (operation.statut.name() == 'CREEE' ? 8 : (operation.statut.name() == 'EN_COURS' ? 50 : (operation.statut.name() == 'EN_LIVRAISON' ? 78 : 100))) + '%'}"></span></div>
                 <div class="progress-stages">
                     <div class="progress-stage" th:classappend="${operation.statut.name() == 'CREEE' ? 'is-current' : 'is-done'}">
                         <span class="stage-marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg></span>
@@ -149,7 +149,7 @@
                 </div>
                 <div class="summary-item summary-description">
                     <span class="field-label">DESCRIPTION</span>
-                    <strong th:text="${operation.description != null and !#strings.isEmpty(operation.description)} ? ${operation.description} : 'Not specified'">Operation description</strong>
+                    <strong th:text="${#strings.isEmpty(operation.description) ? 'Not specified' : operation.description}">Operation description</strong>
                 </div>
             </div>
             <p class="privacy-note">
