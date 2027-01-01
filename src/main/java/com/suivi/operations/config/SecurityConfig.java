@@ -29,10 +29,13 @@ public class SecurityConfig {
     @Bean
     AuthenticationFailureHandler authenticationFailureHandler(AttemptLimitService attemptLimitService) {
         return (request, response, exception) -> {
-            attemptLimitService.registerFailure(
+            var delay = attemptLimitService.registerFailure(
                     "login", TrackingAttemptFilter.loginIdentity(request),
                     TrackingAttemptFilter.LOGIN_DELAYS);
-            response.sendRedirect("/tracking?error");
+
+            String redirect = request.getContextPath()
+                    + (delay.isZero() ? "/tracking?error" : "/tracking?locked");
+            response.sendRedirect(redirect);
         };
     }
 
@@ -48,11 +51,11 @@ public class SecurityConfig {
                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN_SYSTEME"));
 
             if (admin) {
-                response.sendRedirect("/admin");
+                response.sendRedirect(request.getContextPath() + "/admin");
             } else if (systemAdmin) {
-                response.sendRedirect("/admin-systeme");
+                response.sendRedirect(request.getContextPath() + "/admin-systeme");
             } else {
-                response.sendRedirect("/tracking?accessDenied");
+                response.sendRedirect(request.getContextPath() + "/tracking?accessDenied");
             }
         };
     }
