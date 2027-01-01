@@ -79,6 +79,10 @@ public class ProfilService {
             throw new IllegalArgumentException("Saisissez le nouveau mot de passe.");
         }
 
+        if (nouveauMotDePasse.length() < 8 || nouveauMotDePasse.length() > 72) {
+            throw new IllegalArgumentException("Le nouveau mot de passe doit contenir entre 8 et 72 caractères.");
+        }
+
         if (!nouveauMotDePasse.equals(confirmation)) {
             throw new IllegalArgumentException("La confirmation du nouveau mot de passe ne correspond pas.");
         }

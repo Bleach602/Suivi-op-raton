@@ -24,7 +24,7 @@ public record ProfilFormDTO(
 
         String motDePasseActuel,
 
-        @Size(min = 8, max = 72, message = "Le nouveau mot de passe doit contenir entre 8 et 72 caractères.")
+        @Size(max = 72, message = "Le nouveau mot de passe ne peut pas dépasser 72 caractères.")
         String nouveauMotDePasse,
 
         String confirmationMotDePasse
