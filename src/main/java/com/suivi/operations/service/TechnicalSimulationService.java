@@ -21,16 +21,16 @@ public class TechnicalSimulationService {
         String token = HexFormat.of().withUpperCase().formatHex(randomBytes(6));
 
         return new TechnicalSimulationMetadata(
-                "SIMULATED ACK — NO SWIFT NETWORK CONTACT",
-                "SIM-MIR-" + timestamp + "-" + suffix,
-                "SIM-CHK-" + token,
-                "SIMULATED — NO PKI/MAC SIGNATURE"
+                "Spécimen applicatif — non transmis",
+                "SPECIMEN-MIR-" + timestamp + "-" + suffix,
+                token,
+                "Spécimen — aucune signature cryptographique"
         );
     }
 
     private String randomDigits(int length) {
         StringBuilder value = new StringBuilder(length);
-        for (int index = 0; index < length; index++) {
+        for (int i = 0; i < length; i++) {
             value.append(random.nextInt(10));
         }
         return value.toString();
