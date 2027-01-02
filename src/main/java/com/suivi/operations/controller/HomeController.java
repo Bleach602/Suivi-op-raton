@@ -115,8 +115,30 @@ public class HomeController {
     }
 
     @GetMapping("/tracking/result/swift")
-    public String swiftPreview() {
+    public String swiftPreview(
+            @RequestParam(name = "code", required = false) String code,
+            Model model
+    ) {
+        String normalized = code == null ? "" : code.trim().toUpperCase();
+        if (!TRACKING_REFERENCE.matcher(normalized).matches()) {
+            return "redirect:/tracking?notFound";
+        }
+        OperationDetailDTO operation = operationService.rechercherParReference(normalized);
+        if (operation == null) {
+            return "redirect:/tracking?notFound";
+        }
+        model.addAttribute("operation", operation);
+        model.addAttribute("displayDate", DISPLAY_DATE.format(operation.dateCreation()));
+        model.addAttribute("maskedAccount", masquer(operation.numeroCompteBeneficiaire(), 4));
         return "public/swift-mt103";
+    }
+
+    private String masquer(String value, int visibleCharacters) {
+        if (value == null || value.isBlank()) return "NOT PROVIDED";
+        String normalized = value.trim();
+        return normalized.length() <= visibleCharacters
+                ? "••••"
+                : "••••••" + normalized.substring(normalized.length() - visibleCharacters);
     }
 
     private HistoriqueAffichage formaterHistorique(HistoriqueDTO historique) {
