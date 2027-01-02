@@ -50,9 +50,9 @@
 <div class="info-item"><dt>Amount to Receive</dt><dd class="amount-green amount-receive"><span aria-hidden="true">+</span><span th:text="${#numbers.formatDecimal(operation.montant, 1, 'WHITESPACE', 2, 'COMMA')}">37 500 000,00</span><span th:text="${operation.devise}">USD</span></dd></div>
 </dl></section>
 <section class="document-actions" aria-label="Document actions">
-<button class="document-button receipt-button" type="button" disabled aria-disabled="true"><span aria-hidden="true">↓</span><span>Receipt</span></button>
-<button class="document-button swift-button" type="button" disabled aria-disabled="true"><span aria-hidden="true">↗</span><span>SWIFT MT103</span></button>
-<p class="action-note">Document downloads will be enabled after this information has been reviewed.</p>
+<a class="document-button receipt-button" th:href="@{/tracking/result/documents/{code}/receipt(code=${operation.codeSuivi})}"><span aria-hidden="true">↓</span><span>Download Receipt (PDF specimen)</span></a>
+<a class="document-button swift-button" th:href="@{/tracking/result/swift(code=${operation.codeSuivi})}"><span aria-hidden="true">↗</span><span>View SWIFT MT103 specimen</span></a>
+<p class="action-note">Both documents are illustrative application specimens, not proof of payment or authentic bank/SWIFT records.</p>
 </section>
 </main>
 <footer class="site-footer"><div class="footer-legal"><span>© 2027 Prestige International Trust Bank</span><p class="footer-regulatory">Demonstration interface only. No banking licence, regulatory authority or authorization is claimed.</p></div><span class="footer-slogan">TRUST BEYOND BORDERS.</span></footer>
