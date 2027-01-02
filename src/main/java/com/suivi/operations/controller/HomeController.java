@@ -41,6 +41,11 @@ public class HomeController {
         return "redirect:/tracking";
     }
 
+    @GetMapping("/login")
+    public String login() {
+        return "login";
+    }
+
     @GetMapping("/tracking")
     public String tracking(
             @RequestParam(name = "notFound", required = false) boolean notFound,
