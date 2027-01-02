@@ -35,8 +35,8 @@ public class SecurityConfig {
 
             long seconds = Math.max(1, (delay.toMillis() + 999) / 1000);
             String redirect = request.getContextPath()
-                    + (delay.isZero() ? "/tracking?error"
-                    : "/tracking?locked&loginWait=" + seconds);
+                    + (delay.isZero() ? "/login?error"
+                    : "/login?locked&loginWait=" + seconds);
             response.sendRedirect(redirect);
         };
     }
@@ -83,7 +83,7 @@ public class SecurityConfig {
                         .anyRequest().permitAll()
                 )
                 .formLogin(form -> form
-                        .loginPage("/tracking")
+                        .loginPage("/login")
                         .loginProcessingUrl("/login")
                         .failureHandler(authenticationFailureHandler)
                         .successHandler(authenticationSuccessHandler)
@@ -91,7 +91,7 @@ public class SecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/tracking?logout")
+                        .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
