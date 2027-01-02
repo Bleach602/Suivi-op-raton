@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10294F">
+    <title>Secure administration access | PITB</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<main class="login-page">
+    <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank">
+        <img th:src="@{/img/pitb-logo.svg}" alt="Prestige International Trust Bank">
+    </a>
+    <section class="login-card" aria-labelledby="login-title">
+        <div class="brand-panel">
+            <img th:src="@{/img/pitb-mark.svg}" alt="" class="brand-mark">
+            <p>PRESTIGE INTERNATIONAL<br>TRUST BANK</p>
+            <span></span>
+            <h2>Trust beyond borders.</h2>
+            <small>AUTHORISED PERSONNEL ONLY</small>
+        </div>
+        <div class="form-panel">
+            <p class="eyebrow">ADMINISTRATION PORTAL</p>
+            <h1 id="login-title">Welcome back.</h1>
+            <p class="description">Sign in with your authorised credentials to continue.</p>
+            <div class="message error" role="alert" th:if="${param.locked}">
+                Too many unsuccessful sign-in attempts.
+                <span>You can try again in <strong id="login-countdown" th:text="${param.loginWait != null ? param.loginWait[0] : '15'}">15</strong> seconds.</span>
+            </div>
+            <div class="message error" role="alert" th:if="${param.error != null and param.locked == null}">The username or password is incorrect. Please try again.</div>
+            <div class="message success" role="status" th:if="${param.logout}">You have been signed out successfully.</div>
+            <form th:action="@{/login}" method="post">
+                <label for="username">Email address or username</label>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required>
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="button" id="toggle-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="submit" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="security-note">🔒 &nbsp; Secure access for authorised administrators</p>
+        </div>
+    </section>
+    <footer>© <span th:text="${#dates.year(#dates.createNow())}">2027</span> Prestige International Trust Bank</footer>
+</main>
+<script>
+(() => {
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("toggle-password");
+    toggle.addEventListener("click", () => {
+        const visible = password.type === "password";
+        password.type = visible ? "text" : "password";
+        toggle.textContent = visible ? "Hide" : "Show";
+        toggle.setAttribute("aria-pressed", String(visible));
+    });
+    const countdown = document.getElementById("login-countdown");
+    if (countdown) {
+        let remaining = Number(countdown.textContent) || 15;
+        const timer = window.setInterval(() => {
+            remaining = Math.max(0, remaining - 1);
+            countdown.textContent = String(remaining);
+            if (remaining === 0) window.clearInterval(timer);
+        }, 1000);
+    }
+})();
+</script>
+</body>
+</html>

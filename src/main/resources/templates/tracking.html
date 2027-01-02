@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10294F">
+    <meta name="description" content="Track an operation with Prestige International Trust Bank.">
+    <title>Track your transfer | Prestige International Trust Bank</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/tracking.css}">
+    <link rel="stylesheet" th:href="@{/css/tracking-progress.css}">
+    <script th:src="@{/js/tracking.js}" defer></script>
+</head>
+<body>
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" th:href="@{/tracking}" aria-label="Prestige International Trust Bank — home">
+            <img class="brand-logo" th:src="@{/img/pitb-logo.svg}" src="/img/pitb-logo.svg"
+                 alt="Prestige International Trust Bank">
+        </a>
+        <nav class="header-actions" aria-label="Page utilities">
+            <span class="language-label">Language <strong>EN</strong></span>
+            <span class="header-separator" aria-hidden="true"></span>
+            <span class="support-label">Help &amp; Support</span>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">INTERNATIONAL TRANSFER TRACKING</p>
+            <h1 id="page-title">Track your <span>transfer.</span></h1>
+            <p class="intro-text">Stay informed at every step. Enter your unique tracking reference to view the latest status of your operation.</p>
+        </section>
+
+        <section class="tracking-card" aria-labelledby="tracking-title">
+            <div class="card-heading">
+                <div class="card-heading-copy">
+                    <p class="section-kicker">PRIVATE CLIENT SERVICES</p>
+                    <h2 id="tracking-title">Track an operation</h2>
+                    <p>Enter the reference provided by our team.</p>
+                </div>
+                <span class="card-index" aria-hidden="true">01</span>
+            </div>
+
+            <div class="tracking-not-found" role="alert" th:if="${trackingNotFound}">
+                No operation was found for this tracking reference. Please check the code and try again.
+            </div>
+
+            <form class="tracking-form" th:action="@{/tracking}" method="get">
+                <label for="tracking-code">Tracking number</label>
+                <div class="input-wrap">
+                    <input id="tracking-code" name="code" type="text"
+                           placeholder="TRN-YYYYMMDDHHMMSS-XXXXXX"
+                           autocomplete="off" autocapitalize="characters"
+                           spellcheck="false" required>
+                </div>
+                <button type="submit" class="track-button">
+                    <span>Track now</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M12.5 5.5 19 12l-6.5 6.5"/></svg>
+                </button>
+            </form>
+
+            <section class="verification-progress" id="verification-progress" aria-live="polite" hidden>
+                <div class="verification-heading">
+                    <strong>SECURE TRANSACTION VERIFICATION</strong>
+                    <span>DEMONSTRATION SEQUENCE</span>
+                </div>
+                <ol class="verification-steps" id="verification-steps"></ol>
+                <p class="tracking-progress-message" id="verification-message" role="alert" hidden></p>
+            </section>
+            <div class="tracking-retry" id="tracking-retry" role="status" hidden>
+                Too many unsuccessful attempts. You can try again in <strong id="retry-countdown">30</strong> seconds.
+            </div>
+
+            <div class="card-footnote">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="9" rx="1.8"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+                <span>Private tracking lookup <i aria-hidden="true"></i> Your reference is only used to locate your operation</span>
+            </div>
+        </section>
+
+        <div class="trust-points" aria-label="Service commitments">
+            <div class="trust-point"><span>01</span> Confidential lookup</div>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <div class="trust-point"><span>02</span> Clear status updates</div>
+            <span class="trust-divider" aria-hidden="true"></span>
+            <div class="trust-point"><span>03</span> International service</div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span>© <span th:text="${#dates.year(#dates.createNow())}">2027</span> Prestige International Trust Bank</span>
+        <span class="footer-slogan">TRUST BEYOND BORDERS.</span>
+    </footer>
+</div>
+
+</body>
+</html>

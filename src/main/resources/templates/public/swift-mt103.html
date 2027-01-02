@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10294F"><meta name="robots" content="noindex,nofollow">
+    <title>SWIFT Layout Specimen | Prestige International Trust Bank</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/pitb-mark.svg}">
+    <link rel="stylesheet" th:href="@{/css/swift-mt103.css}">
+</head>
+<body>
+<div class="preview-shell">
+    <div class="notice" role="note">
+        <strong>DEMO SPECIMEN — NOT AN OFFICIAL SWIFT MESSAGE</strong>
+        <span>This illustrative layout uses application data. It does not evidence a transfer, network delivery, bank approval or settlement.</span>
+    </div>
+    <main class="paper" aria-label="Illustrative SWIFT-style message layout">
+        <header class="paper-header">
+            <div>PRESTIGE INTERNATIONAL TRUST BANK</div><span>TRUST BEYOND BORDERS.</span>
+            <strong>SWIFT MT103-STYLE LAYOUT — DEMONSTRATION ONLY</strong>
+        </header>
+        <div class="watermark" aria-hidden="true">SPECIMEN</div>
+        <section class="mono-section">
+            <h2>INSTANCE TYPE AND TRANSMISSION</h2>
+            <p>Document status <b>: APPLICATION SPECIMEN ONLY</b></p>
+            <p>Network delivery <b>: NONE — NOT TRANSMITTED</b></p>
+            <p>Message Input Reference <b>: NOT ISSUED</b></p>
+        </section>
+        <section class="mono-section">
+            <h2>MESSAGE HEADER — ILLUSTRATIVE</h2>
+            <p>Format reference <b>: MT103-style visual layout only</b></p>
+            <p>Sender / Receiver <b>: NOT VERIFIED OR ASSIGNED</b></p>
+        </section>
+        <section class="mono-section">
+            <h2>MESSAGE TEXT — APPLICATION DATA</h2>
+            <div class="field"><b>20:</b><div>Sender's Reference<strong th:text="${operation.codeSuivi}">TRN-YYYYMMDDHHMMSS-XXXXXX</strong></div></div>
+            <div class="field"><b>23B:</b><div>Bank Operation Code<strong>NOT ASSIGNED — EXAMPLE LAYOUT</strong></div></div>
+            <div class="field"><b>32A:</b><div>Value Date / Currency / Amount<strong><span th:text="${displayDate}">Date</span> | <span th:text="${operation.devise}">USD</span> | <span th:text="${#numbers.formatDecimal(operation.montant, 1, 'COMMA', 2, 'POINT')}">0.00</span></strong></div></div>
+            <div class="field"><b>50K:</b><div>Ordering Customer<strong th:text="${operation.expediteurNom}">Ordering customer</strong></div></div>
+            <div class="field"><b>57A:</b><div>Account with Institution<strong><span th:text="${operation.banqueBeneficiaire != null ? operation.banqueBeneficiaire : 'NOT PROVIDED'}">Beneficiary bank</span> | BIC: <span th:text="${operation.bicBeneficiaire != null ? operation.bicBeneficiaire : 'NOT PROVIDED'}">BIC</span></strong></div></div>
+            <div class="field"><b>59:</b><div>Beneficiary Customer<strong><span th:text="${operation.destinataireNom}">Beneficiary</span> | ACCOUNT: <span th:text="${maskedAccount}">••••</span></strong></div></div>
+            <div class="field"><b>70:</b><div>Remittance Information<strong th:text="${operation.description != null ? operation.description : 'NOT PROVIDED'}">Description</strong></div></div>
+            <div class="field"><b>71A:</b><div>Details of Charges<strong>NOT PROVIDED</strong></div></div>
+        </section>
+        <section class="mono-section">
+            <h2>MESSAGE TRAILER</h2>
+            <p>No SWIFT checksum, MAC or PKI signature generated.</p>
+            <p>No network acknowledgement or delivery confirmation exists.</p>
+        </section>
+        <footer class="paper-footer">PITB • TRUST BEYOND BORDERS. • VISUAL SPECIMEN ONLY</footer>
+    </main>
+    <div class="download-area">
+        <a class="download-button" th:href="@{/tracking/result/documents/{code}/swift(code=${operation.codeSuivi})}"><span aria-hidden="true">↓</span> Download PDF specimen</a>
+        <a class="back-link" th:href="@{/tracking/result(code=${operation.codeSuivi})}">Return to transfer overview</a>
+    </div>
+</div>
+</body>
+</html>
