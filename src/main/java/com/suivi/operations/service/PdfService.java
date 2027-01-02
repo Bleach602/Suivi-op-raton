@@ -26,7 +26,6 @@ public class PdfService {
     private static final Color GOLD = new Color(181, 138, 50);
     private static final Color PALE_GOLD = new Color(248, 244, 232);
     private static final Color MUTED = new Color(100, 112, 128);
-    private static final Color DEMO_RED = new Color(151, 30, 30);
     private static final DateTimeFormatter DISPLAY_DATE =
             DateTimeFormatter.ofPattern("dd MMMM yyyy '—' HH:mm");
 
@@ -263,7 +262,7 @@ public class PdfService {
     }
 
     private Font environmentFont() {
-        return FontFactory.getFont(FontFactory.HELVETICA, 10, Font.BOLD, new Color(151, 30, 30));
+        return FontFactory.getFont(FontFactory.HELVETICA, 12, Font.BOLD, new Color(151, 30, 30));
     }
 
     @FunctionalInterface
